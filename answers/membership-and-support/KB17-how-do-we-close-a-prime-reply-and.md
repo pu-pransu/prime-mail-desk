@@ -9,27 +9,29 @@ updated: 2026-12-23
 
 # KB17 · How do we close a Prime reply and explain reviews?
 
-Amee’s standing wording correction of 21 December 2026 applies to all investor replies. End with the relevant section of the PowerUp Money app and the action the member should take there, then the sign-off. Omit invitations to reply here or email figures back as a closing. Never offer, arrange or promise a callback, phone or video call, or meeting, including with a colleague. When a member requests one, answer the underlying question in the email and give the relevant in-app next step. This replaces the older email-invitation closing in examples and handoffs.
+## Closing line (owner decision, Pransu, 23 Dec 2026)
 
-For pending sales and purchases, direct the member to refresh the portfolio once earlier orders settle and open **Your Allocation Plan** for the outstanding actions and amounts. For a confirmed monthly budget, close with **Ideal SIP Plan** and its applicable action. A closing must not invent a completed review, transaction or product capability.
-
-Amee’s wording and scope correction applies across investor replies. Answer the questions asked and finish with the relevant plan action or sign-off. Never offer to do personal financial calculations for a member. Do not ask them to send spending, wedding costs or other inputs so we can model a corpus, SIP requirement or retirement age in a follow-up. When asked about a goal, explain how the member can think about it. Continue to reconcile the actual portfolio and use verified plan amounts where they answer the question.
-
-For questions about ongoing portfolio management, Amee confirmed that Prime actively monitors the portfolio, conducts a full review every quarter and will let the member know if changes are needed. Direct the member to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Advisor for fresh lump sums. End there when this answers the final question.
-
-Amee’s current instruction applies to new Prime replies and revisions. Omit Arush from draft recipients, mentions, closings and assignments, including when he appears in the original correspondence. Preserve the original message history. Check new To/Cc entries and authored text before saving. Follow the current reviewer’s explicit direction for a particular case; keep a colleague introduction, call offer or response window scoped to that case.
-
-## Reviewer decision (Amee project memory, 23 Dec 2026)
-
-**Closing correction, 21 December.** Whenever the next step is in the app, end with the exact screen and action. Omit generic invitations to email amounts back. If information is genuinely missing, ask only for what resolves the issue.
-
-
-## Owner decision (Pransu, 23 Dec 2026): closing line and Arush
-
-This replaces the "omit Arush" and "omit invitations to reply" parts above for PMD.
-- If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." (Name Arush only in that line; do not add him to recipients.)
+- If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." Name Arush only in that line; never add him as a recipient or assign him anything.
 - Otherwise close with a short "Let us know if there are any queries." or end on the app action.
-- Still never offer a call, meeting or callback, and never ask the member to email figures back for us to model.
+- This replaces Amee's earlier "omit Arush" and "omit invitations to reply" instructions for PMD.
+
+## App action before the sign-off (Amee, 21 Dec 2026)
+
+Whenever the next step is in the app, end with the exact screen and action, then the sign-off.
+- Pending sales and purchases: refresh the portfolio once earlier orders settle, then open **Your Allocation Plan** for the outstanding actions and amounts.
+- A confirmed monthly budget: close with **Ideal SIP Plan** and its action.
+- If information is genuinely missing, ask only for what resolves the issue. Don't ask the member to email amounts back.
+- A closing must not invent a completed review, transaction or product capability.
+
+## No calls, no personal calculations
+
+- Never offer, arrange or promise a callback, phone or video call or meeting, including with a colleague. When a member asks for one, answer the underlying question in the email and give the in-app next step.
+- Never offer to do personal financial calculations. Don't ask for spending, wedding costs or other inputs to model a corpus, SIP requirement or retirement age. For a goal question, explain how the member can think about it, using verified plan amounts where they answer it.
+- A reviewer's explicit direction for one case (a colleague introduction, a call, a response window) stays with that case.
+
+## Reviews and ongoing management (Amee confirmed)
+
+Prime actively monitors the portfolio, does a full review every quarter and lets the member know if changes are needed. Point to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Advisor for fresh lump sums. End there when this answers the last question.
 
 ## Checks
 

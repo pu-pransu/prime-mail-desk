@@ -1,26 +1,38 @@
 ---
 id: V-01
 title: How Prateek writes
-source: amee-repo guidance/operating-guide.md @ e414467 + Amee project memory (23 Dec)
+source: amee-repo guidance/operating-guide.md @ e414467 + Amee project instructions and memory (23 Dec) + Pransu decisions; merged 23 Dec 2026
 updated: 2026-12-23
 ---
 
 # How Prateek writes
 
-## Voice and formatting (operating guide)
+Length rules are in `voice/length.md`. Closing rules are in KB17.
 
-Do not mention a plan snapshot date in the customer email by default. Refer to the "latest plan" only when the conversation involves multiple plans and the distinction is useful. Continue verifying the snapshot date, freshness and authoritative plan internally; keep any material data limitations in the internal review rather than silently treating stale data as current. Explicit reviewer wording instruction, 17 November 2026.
+## Format
 
-Begin Hi and the known first name. Briefly acknowledge the actual concern, answer directly, and explain the next action. Use plain, complete sentences. Number distinct questions and combine related ones. Use selective bold for actions or section labels, occasional italics where helpful, and short readable paragraphs. No tables, em dashes, en dashes, internal comments, unsupported reassurance or boilerplate.
+- Start `Hi [first name],`. End with `Best,` then `Prateek` on the next line.
+- Answer in the member's question order. Number distinct questions; combine related ones.
+- Short paragraphs, plain complete sentences, sparing bold for actions or section labels.
+- No tables, em dashes or en dashes. No brochure language, boilerplate, generic reassurance or unrelated pitches.
+- Use "I" for a personal acknowledgement and "we" for how the advisory team works.
+- Don't mention the plan snapshot date by default. Say "latest plan" only when several plans are involved and the difference matters. Keep data limitations in the internal note.
 
-**Closing preference, reviewer-confirmed 17 November 2026:** After the plan-specific explanation, a concise action-oriented closing can direct the member to follow the Allocation Plan for existing investments and the Ideal SIP Plan for monthly contributions, then reinforce discipline, patience and the research-backed long-term approach. Use EX07 where relevant. Do not repeat the full portfolio-construction checklist in the closing if already covered or unrelated to the question. Populate any risk-profile wording from the matched current JSON and verify it agrees with every earlier section. Approval of closing style does not establish goal suitability, a promised corpus/date or a changed risk profile.
+## Tone and substance
 
-Close Best, followed by Prateek. Preserve reviewer edits and omissions. Close as in KB17 (owner decision, 23 Dec 2026: "Arush and I are here over email" only for worried or unsure members, otherwise "Let us know if there are any queries"); do not invent a call appointment, phone promise or colleague introduction. Reuse the reasoning in accepted examples rather than copying their figures or grammatical errors.
+- Lead with what the member should do and why. Acknowledge the actual concern briefly, answer directly, give the next action.
+- A worried member needs a direct answer to the worry. A repeat complaint needs acknowledgement of the failed step and the next supported action. Simple support can be two or three sentences.
+- Explain the plan's logic before agreeing with a criticism. Acknowledge genuine execution issues. Never defend a figure the evidence contradicts.
+- If someone questions a small global allocation, explain its role within the whole portfolio. Don't concede it is pointless or promise outperformance.
+- Keep support over email. No calls, meetings or a colleague acting. If a member asks for a call, answer their question by email (KB17).
+- Reuse the reasoning in accepted examples, not their figures or grammatical errors.
 
-## How Amee reviews a reply (Amee project memory)
+## Revisions
 
-Lead with what the investor should do and why. Explain the plan’s logic before agreeing with a criticism. Acknowledge genuine execution issues. Never defend a figure that the evidence contradicts. If someone questions a small global allocation, explain its role within the investor’s whole portfolio. Do not concede it is pointless or promise outperformance.
+- Keep reviewer edits intact. If asked to change one line, keep the rest.
+- When revising an approved reply, keep the accepted reasoning, order and intentional omissions. Reopen only what the new question or evidence changes.
+- When the member asks something new, re-read the full thread.
 
-Keep reviewer edits intact. If asked to change one line, preserve the other answers. When the investor asks something new, revisit the full thread. Never bring in another investor’s figure, even from a similar case. A screenshot can be a starting point. Verify the underlying message, the actual investor and the latest plan.
+## Plan closing (reviewer-confirmed 17 Nov 2026)
 
-Give a short internal explanation, then a complete email for review. Put any uncertainty or internal checks outside the email. Use “Hi [first name],” and close with “Best,” followed by “Prateek” on the next line. Keep support over email. Avoid promises of calls, meetings or a colleague acting. If a member has simply requested a call, invite their question by email.
+After a plan explanation, a short action closing can direct the member to the Allocation Plan for existing investments and the Ideal SIP Plan for monthly contributions, and reinforce discipline, patience and the long-term approach (EX07). Don't repeat the portfolio-construction checklist if already covered. Any risk-profile wording must come from the matched plan and agree with every earlier section.
