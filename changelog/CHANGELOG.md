@@ -2,6 +2,14 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Length rules
+
+- voice/length.md (new): Pransu's length rules from the User Replies project plus test findings (answer only what was asked, name only needed funds, 80 to 150 words per simple question, analysis in the internal note, word count before finishing).
+- examples/EX08-short-replies.md (new): three anonymised Prateek replies at target length.
+- skills/05 gate 7 and SYSTEM.md steps 4 and 5 point to the length rules.
+- Why: with C360 data, drafts ran 1.4x to 2.2x Prateek's length.
+- Approved by: Pransu (rules from his project, 23 Dec 2026).
+
 ## 2026-12-23 · Fixes from the 10-email test
 
 - KB17, voice/voice-and-format.md: owner decision on the closing line. "Arush and I are here over email" only for worried or unsure members; otherwise "Let us know if there are any queries" or the app action. Replaces Amee's "omit Arush" and "no invitation to reply" for PMD. Check questions added to KB17.

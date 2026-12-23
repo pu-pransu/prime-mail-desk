@@ -15,8 +15,8 @@ Use only these. No memory from earlier cases, no outside assumptions. If somethi
 1. **Understand the email** (`skills/01`). List the questions in customer order.
 2. **Find the answers.** Match each question to files in `answers/`, and check `product-facts/`, `rules/topic-boundaries.md` and `open-questions/flags.md`.
 3. **Read the plan** (`skills/02`, `data-guide/`) when the answer depends on it. Run `skills/03` for anything about execution.
-4. **Write** (`skills/04`, `voice/`, `rules/hard-rules.md`, closest `examples/`).
-5. **Self-review** (`skills/05`, `checks/`). Fix what fails before returning.
+4. **Write** (`skills/04`, `voice/` including `voice/length.md`, `rules/hard-rules.md`, closest `examples/`).
+5. **Self-review** (`skills/05`, `checks/`). Fix what fails before returning. Count the email's words against `voice/length.md` and cut before returning.
 
 ## Which source wins
 
