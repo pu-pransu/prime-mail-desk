@@ -14,10 +14,12 @@ For testing before AWS. The page runs on one Mac; colleagues on the same office 
 ## One-time setup (about 20 minutes)
 
 ### 1. Install
+The Mac's built-in Python (3.9) is too old for the Anthropic library; uv downloads Python 3.12 for this folder only.
 ```
 git clone https://github.com/pu-pransu/prime-mail-desk.git && cd prime-mail-desk
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+curl -LsSf https://astral.sh/uv/install.sh | sh   # once; then reopen Terminal
+uv venv --python 3.12 && source .venv/bin/activate
+uv pip install -r requirements.txt
 mkdir -p ~/.pmd
 ```
 
