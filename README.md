@@ -33,3 +33,13 @@ Every draft is a fresh API call that reads **this whole repo** plus the customer
 ## Sources (v1, 23 Dec 2026)
 
 Seeded from Amee's repo (`ameegupta-sketch/prateek-email-assistant`, main @ e414467) and Amee's Claude project export (instructions and memory, 23 Dec 2026). Text was copied verbatim and rearranged; `tools/seed_from_amee.py` reproduces the seed. Amee's repo itself is untouched.
+
+## Drafting a reply
+
+```
+pip install -r requirements.txt
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python tools/draft.py ~/pmd-cases/<case>/ --out draft.md
+```
+
+The case folder lives outside Git (it holds customer data): `thread.txt` (required), `c360.txt`, and for a re-draft `previous.md` + `feedback.txt`. The repo (~57k tokens) is cached, so repeat calls within a few minutes read it at a tenth of the price. Model: Claude Opus 5.6, which needs 30-day data retention on the API account.
