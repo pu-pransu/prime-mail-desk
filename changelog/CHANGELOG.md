@@ -8,9 +8,9 @@ Every knowledge change: date, files, what and why, who approved.
 - Expected points follow current owner decisions where they differ from Prateek's original reply (closing line, risk-profile confirmation, 48-hour first plan, older-plan emails, reviewer confirmation of colleagues).
 - Not added to KNOWLEDGE_DIRS in tools/draft.py: the draft call must not see the answers.
 - Why: a fixed test set to check whether each knowledge change makes drafts better or worse.
+- KB17, skills/05, regression case 47, eval E01: "quarterly" and "periodically" both allowed for review timing (Pransu, 23 Dec 2026).
 - Approved by: Pransu (asked for the evals folder, 23 Dec 2026).
 
-- KB17, skills/05, regression case 47, eval E01: "quarterly" and "periodically" both allowed for review timing (Pransu, 23 Dec 2026).
 ## 2026-12-23 · Brain clean-up
 
 - Removed operations text from Amee's setup that the draft call never does (Gmail saving, MIME parts, draft concurrency, ops-live, nightly review, chat widgets, sheet-search mechanics): rules/, skills/04-05, routing/handoffs.md, checks/regression-cases.md (9 cases dropped, renumbered), open-questions/flags.md (F024, F028, DOC-001 dropped; F029 resolved).
