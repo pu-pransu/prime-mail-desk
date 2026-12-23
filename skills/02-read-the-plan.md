@@ -11,7 +11,7 @@ Use whenever the answer depends on the customer's plan or holdings. Data layout 
 
 ## Read and reconcile the plan
 
-Read the complete investor-matched source using the Sheets-first route in [Customer 360](customer360-data.md) and the version checks in [plan reconciliation](json-review.md). Read both the exact row and JSON identity, all split content and the current included inputs. A confirmed supersession or ambiguous input lineage blocks the affected advice. Use independently verified parts of the case where they are sufficient.
+Read the complete investor-matched source using the Sheets-first route in [Customer 360](../data-guide/customer360-lookup.md) and the version checks in plan reconciliation (this skill and [KB21](../answers/plans-and-execution/KB21-what-if-the-member-asks-for-advice-but.md)). Read both the exact row and JSON identity, all split content and the current included inputs. A confirmed supersession or ambiguous input lineage blocks the affected advice. Use independently verified parts of the case where they are sufficient.
 
 Read existing-portfolio and SIP branches and all transfer legs. Reconcile repeated source outflows and retained amounts. Distinguish full exits, partial reductions, retained holdings, fresh contributions, core and excluded holdings. Deduplicate scheme variants deliberately; disclose whether counting positions, distinct schemes or positive SIP destinations. Keep the denominators for existing portfolio and monthly contributions separate.
 

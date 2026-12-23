@@ -23,6 +23,15 @@ Amee’s current instruction applies to new Prime replies and revisions. Omit Ar
 
 **Closing correction, 21 December.** Whenever the next step is in the app, end with the exact screen and action. Omit generic invitations to email amounts back. If information is genuinely missing, ask only for what resolves the issue.
 
+
+## Owner decision (Pransu, 23 Dec 2026): closing line and Arush
+
+This replaces the "omit Arush" and "omit invitations to reply" parts above for PMD.
+- If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." (Name Arush only in that line; do not add him to recipients.)
+- Otherwise close with a short "Let us know if there are any queries." or end on the app action.
+- Still never offer a call, meeting or callback, and never ask the member to email figures back for us to model.
+
 ## Checks
 
-None recorded yet. The learning step adds a check question here when a reviewer correction touches this answer.
+- A worried or unsure member: does the close say Arush and Prateek are here over email? A routine question: does it end with "Let us know if there are any queries" or the app action, without naming Arush?
+- Does the reply avoid offering a call or meeting?

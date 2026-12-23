@@ -11,7 +11,7 @@ updated: 2026-12-23
 
 Reviewer instruction from Pranshu, 17 November 2026, adopted as the standard procedure on 18 November 2026 after Pranshu reported Amee's agreement (see TIME-001). It applies when the member has reset their strategy or resubmitted the questionnaire and the recreated plan has not yet been published.
 
-Compare the submitted preference version with the generation time, snapshot and available input lineage. Withhold fund-level advice from confirmed superseded plans or unresolved conflicting inputs. Use KB21 only for a verified submitted reset awaiting a replacement. A valuation date before submission alone cannot establish supersession. See guidance/json-review.md.
+Compare the submitted preference version with the generation time, snapshot and available input lineage. Withhold fund-level advice from confirmed superseded plans or unresolved conflicting inputs. Use KB21 only for a verified submitted reset awaiting a replacement. A valuation date before submission alone cannot establish supersession. See skills/02-read-the-plan.md.
 
 Reply structure:
 1. Acknowledge the member's concern briefly.
@@ -21,6 +21,10 @@ Reply structure:
 5. Close by saying that once the new plan is live, we are happy to answer any questions about it.
 
 Do not imply that the new plan is already ready, quote the superseded plan, mention snapshot dates, or promise automatic rebalancing when the portfolio drifts (D04). Use the 48-hour wording only for a pending reset. If the reset is already more than 48 hours old, or the delay comes from a data or sync problem, do not repeat a timeline: investigate and escalate internally. Source: explicit reviewer instruction of 17 November 2026.
+
+## Owner decision (Pransu, 23 Dec 2026): first plan timing
+
+When a member has submitted the questionnaire and preferences for the first time and asks when the plan will be ready, say it will be ready within 48 hours. Same as a reset. If the member says they have submitted and no plan has appeared after 48 hours, apologise briefly and flag it to the reviewer in the internal note; do not give another fresh deadline on your own.
 
 ## Checks
 

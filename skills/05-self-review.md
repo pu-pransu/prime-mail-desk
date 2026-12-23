@@ -65,7 +65,7 @@ Record each applicable check as passed, failed, blocked or not applicable with p
 
 ### Sheets search completeness
 
-Before accepting a no-match, apply [the search completeness check](../guidance/sheet-search-completeness.md). Confirm that the search has not consumed a data row as its header. Directly check that physical row or include the actual header, keep every returned match, and exhaust bounded segments. A partial search remains blocked.
+Before accepting a no-match, apply [the search completeness check](../data-guide/customer360-lookup.md). Confirm that the search has not consumed a data row as its header. Directly check that physical row or include the actual header, keep every returned match, and exhaust bounded segments. A partial search remains blocked.
 
 ### Direct GIFT City folios, 11 December 2026
 
