@@ -22,6 +22,7 @@ Every draft is a fresh API call that reads **this whole repo** plus the customer
 | `changelog/` | Every knowledge change: what, why, who approved |
 | `index.json` | List of every entry (id, title, path, topic) |
 | `docs/` | Notes for the server and people (C360 lookup, Gmail safety). Not read by the draft call |
+| `app/` | The test web app (subject → draft → corrections → Gmail draft). See docs/test-setup.md. Not read by the draft call |
 | `evals/` | The exam: 20 anonymised test cases with expected points, a scoring guide and a results log. Run after every knowledge PR. Not read by the draft call |
 
 `SYSTEM.md` is the instruction the draft call starts from.
@@ -37,6 +38,8 @@ Every draft is a fresh API call that reads **this whole repo** plus the customer
 Seeded from Amee's repo (`ameegupta-sketch/prateek-email-assistant`, main @ e414467) and Amee's Claude project export (instructions and memory, 23 Dec 2026). Text was copied verbatim and rearranged; `tools/seed_from_amee.py` reproduces the seed. Amee's repo itself is untouched.
 
 ## Drafting a reply
+
+The easy way is the web page: see `docs/test-setup.md` (`python -m app.server`). From the command line:
 
 ```
 pip install -r requirements.txt
