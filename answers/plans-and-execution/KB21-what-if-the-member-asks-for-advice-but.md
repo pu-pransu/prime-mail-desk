@@ -11,7 +11,7 @@ updated: 2026-12-23
 
 Reviewer instruction from Pranshu, 17 November 2026, adopted as the standard procedure on 18 November 2026 after Pranshu reported Amee's agreement (see TIME-001). It applies when the member has reset their strategy or resubmitted the questionnaire and the recreated plan has not yet been published.
 
-Compare the submitted preference version with the generation time, snapshot and available input lineage. Withhold fund-level advice from confirmed superseded plans or unresolved conflicting inputs. Use KB21 only for a verified submitted reset awaiting a replacement. A valuation date before submission alone cannot establish supersession. See guidance/json-review.md.
+Compare the submitted preference version with the generation time, snapshot and available input lineage. Withhold fund-level advice from confirmed superseded plans or unresolved conflicting inputs. Use KB21 only for a verified submitted reset awaiting a replacement. A valuation date before submission alone cannot establish supersession. See skills/02-read-the-plan.md.
 
 Reply structure:
 1. Acknowledge the member's concern briefly.

@@ -66,7 +66,7 @@ For a fee request made from a different address from the one registered to the a
 ### Tabs in the investor's file
 
 - **Allocation:** the allocation plan. JSON in CONTENT; long plans continue in CONTENT_2 to CONTENT_8. Concatenate every segment in order before parsing. Also PHONE, EMAIL, ISIN and FETCH_DATE. With several plan rows, the plan date is allocationSnapshotDate inside the JSON; use the latest.
-- **Strategy** and **Preferences:** questionnaire submissions, same CONTENT segment rule. Freshness and supersession checks are unchanged (see guidance/json-review.md and KB21).
+- **Strategy** and **Preferences:** questionnaire submissions, same CONTENT segment rule. Freshness and supersession checks are unchanged (see skills/02-read-the-plan.md and KB21).
 - **Holdings:** the investor's live portfolio, one row per fund: value, invested, gains, exit load, active SIPs.
 
 ### Things to keep straight
@@ -75,7 +75,7 @@ For a fee request made from a different address from the one registered to the a
 - FETCH_DATE is the investor's last MF Central portfolio fetch. If it is old, live holdings may be out of date.
 - If idealSipAmount is empty, the app uses Rs 1,00,000 as a display default. An explicit zero is distinct. Confirm the member’s budget and mandates separately.
 - JSON dates are UTC milliseconds. Convert to IST before quoting them.
-- Gold and global SIPs: the plan's 0% for the member's own gold or global funds is netted against the parking target, not a stop instruction. Parking ISINs and the rule are in KB24 (knowledge/qa.md).
+- Gold and global SIPs: the plan's 0% for the member's own gold or global funds is netted against the parking target, not a stop instruction. Parking ISINs and the rule are in KB24 (answers/gold-and-global).
 - Check Meta B1 for freshness. A successful sync proves the data refreshed, not that every investor has a current valid plan.
 
 Access to these files is a separate permission from GitHub or Gmail access. If a file cannot be opened, report that exact limitation.

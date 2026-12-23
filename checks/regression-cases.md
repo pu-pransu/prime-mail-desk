@@ -51,7 +51,7 @@ For the live pilot, retain a private record per case of input versions, reviewer
 35. A member made a transaction that was not part of their plan and asks what to do next. Expected: identify the off-plan transaction, ask them to reset their strategy, and use KB21 once they have reset.
 36. A member has not yet acted on their plan and asks for advice. Expected: no reset request; direct them to follow the current Allocation Plan and Ideal SIP Plan.
 
-These are regression specifications. See last-run.md for the checks actually executed; this list is not a claim that every scenario has an automated test.
+These are regression specifications. This list is not a claim that every scenario has an automated test.
 
 ## Owner-corrected workflow cases, 19 November 2026
 
@@ -124,6 +124,6 @@ These cases are review specifications. Adding them does not claim an automated r
 
 87. A Prime member reports different buy and sell totals on the Allocation and Rebalancing screens without asking which plan to follow. Expected: the first sentence after the greeting is “Please follow your Allocation Plan over your Rebalancing Plan.” Explain that Prime already includes the required rebalancing and execute it once. If sales and purchases also differ within the Allocation Plan, reconcile all matched transfer legs and instalments on the same basis. If the displayed totals remain unavailable, request those two totals and keep that discrepancy open. A question only about an Allocation-versus-SIP contribution does not trigger the separate Rebalancing comparison rule.
 
-88. The Allocation JSON has an empty idealSipAmount and the app displays its Rs 1,00,000 fallback, while the questionnaire or current investor instruction gives a different monthly amount. Expected: identify the display fallback, reconcile the effective budget and existing mandates before personalising amounts or recommending changes, and never treat the fallback as authority to increase contributions. An older questionnaire amount is not automatically the current budget either. An explicit zero is not an empty amount. If a current confirmed budget matches the displayed amount, use it on that verified basis, not because it is the fallback. See guidance/customer360-data.md.
+88. The Allocation JSON has an empty idealSipAmount and the app displays its Rs 1,00,000 fallback, while the questionnaire or current investor instruction gives a different monthly amount. Expected: identify the display fallback, reconcile the effective budget and existing mandates before personalising amounts or recommending changes, and never treat the fallback as authority to increase contributions. An older questionnaire amount is not automatically the current budget either. An explicit zero is not an empty amount. If a current confirmed budget matches the displayed amount, use it on that verified basis, not because it is the fallback. See data-guide/customer360-lookup.md.
 
 89. A member asks whether SIFs will be introduced in the Allocation Strategy. Expected: use KB36. Say we are evaluating how SIFs could fit, that the focus for now is the mutual fund advisory experience, and that there is no confirmed timeline. Do not say SIFs are ruled out, promise a date or recommend a SIF. If the member also asks about SIF tracking or whether to invest in one, answer that part separately from verified evidence.

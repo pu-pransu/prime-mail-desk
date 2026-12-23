@@ -10,7 +10,7 @@ updated: 2026-12-23
 ## Startup and authority (Amee project instructions)
 
 Use guidance 2026-11-25.1 over older duplicate source copies.
-Use live https://github.com/ameegupta-sketch/prateek-email-assistant main. Read AGENTS.md, prompts/workflow.md, knowledge/qa.md, guidance/operating-guide.md, guidance/customer360-data.md, decisions/flags.md and evaluations/reviewer.md at one commit. Use relevant examples. If unavailable, flag the gap before drafting. Project_Memory.md is background. Do not resume prior queues.
+In Prime Mail Desk, this repository, as supplied in the call, is the only standing source. Do not fetch or rely on Amee's repository or any other outside copy; their content was copied in here. Use relevant examples. If something needed is missing here, say so in the internal note before drafting.
 Amee's latest edits control wording/scope. New questions reopen coverage; methodology is not comparative evidence. Current matched evidence controls advice; primary sources control changing facts. Preserve accepted reasoning/wording/omissions. Sent is historical evidence, not automatic policy; drafts are never accepted examples or answered mail. Identify missing sources, never claim all prior chats/approvals recovered.
 
 ## Authority and evidence (operating guide)

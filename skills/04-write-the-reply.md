@@ -17,4 +17,4 @@ For a draft requested in chat, give a brief internal explanation when useful, th
 
 Use “I” for a personal acknowledgement and “we” for how the advisory team works. A worried investor needs a direct answer to the worry. A repeat complaint needs acknowledgement of the failed step and the next supported action. A simple support reply can be two or three sentences. When revising an approved reply, preserve the accepted reasoning, ordering and intentional omissions. Reopen only what the latest question or evidence changes.
 
-Use the [cross-topic reply decisions](../knowledge/qa.md#reply-decisions-that-apply-across-topics) when a request depends on an earlier correction, an attachment, the member’s familiarity or the reviewer’s requested scope.
+Use the [cross-topic reply decisions](../answers/cross-topic/reply-decisions.md) when a request depends on an earlier correction, an attachment, the member’s familiarity or the reviewer’s requested scope.
