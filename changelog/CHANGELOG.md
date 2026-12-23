@@ -2,6 +2,12 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Closing-line check
+
+- skills/05 gate 8: the "Arush and I" close needs words of worry or doubt in the member's email, quoted in the internal note; otherwise "Let us know if there are any queries".
+- Why: fresh test, where one draft used the Arush close for a calm member. No new rule; this enforces Pransu's 23 Dec decision.
+- Approved by: Pransu's existing closing decision (23 Dec 2026).
+
 ## 2026-12-23 · Member writes about an older plan
 
 - routing/handoffs.md: when the member's email is about an older plan. If they ask why the plan changed, compare old and new questionnaire answers. Changed answers mean we explain. Identical answers with an unexplained fund difference mean the reviewer tags Sujeet. Missing older answers mean the reviewer checks them. Any other question about an older plan: answer from the latest plan.
