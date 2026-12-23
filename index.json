@@ -1,0 +1,436 @@
+{
+ "built": "2026-12-23",
+ "sources": {
+  "amee_repo_commit": "e414467876c8b2cdf765241a0a0ccc7721ff81ad",
+  "amee_project_export": "2026-12-23"
+ },
+ "entries": [
+  {
+   "kind": "rule",
+   "id": "R-HARD",
+   "title": "Hard rules for every draft",
+   "path": "rules/hard-rules.md",
+   "topic": ""
+  },
+  {
+   "kind": "rule",
+   "id": "R-AUTH",
+   "title": "Which source wins",
+   "path": "rules/authority-and-sources.md",
+   "topic": ""
+  },
+  {
+   "kind": "rule",
+   "id": "R-TOPIC",
+   "title": "Topic boundaries",
+   "path": "rules/topic-boundaries.md",
+   "topic": ""
+  },
+  {
+   "kind": "voice",
+   "id": "V-01",
+   "title": "How Prateek writes",
+   "path": "voice/voice-and-format.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-01",
+   "title": "Understand the email",
+   "path": "skills/01-understand-the-email.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-02",
+   "title": "Read and reconcile the plan",
+   "path": "skills/02-read-the-plan.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-03",
+   "title": "Implementation checks",
+   "path": "skills/03-implementation-checks.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-04",
+   "title": "Write the reply",
+   "path": "skills/04-write-the-reply.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-05",
+   "title": "Self-review before returning the draft",
+   "path": "skills/05-self-review.md",
+   "topic": ""
+  },
+  {
+   "kind": "fact",
+   "id": "P-REG",
+   "title": "Current product facts register",
+   "path": "product-facts/verification-register.md",
+   "topic": ""
+  },
+  {
+   "kind": "fact",
+   "id": "P-POS",
+   "title": "Elite Prime positioning",
+   "path": "product-facts/positioning.md",
+   "topic": ""
+  },
+  {
+   "kind": "answer",
+   "id": "KB01",
+   "title": "Why do the Allocation Plan and Ideal SIP Plan differ?",
+   "path": "answers/plans-and-execution/KB01-why-do-the-allocation-plan-and-ideal-sip.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB02",
+   "title": "Why recommend more than one fund in a category?",
+   "path": "answers/funds/KB02-why-recommend-more-than-one-fund-in-a.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB03",
+   "title": "Why does an arbitrage fund appear as gold or global parking?",
+   "path": "answers/gold-and-global/KB03-why-does-an-arbitrage-fund-appear-as-gold.md",
+   "topic": "gold-and-global"
+  },
+  {
+   "kind": "answer",
+   "id": "KB04",
+   "title": "What if gold is already held outside mutual funds?",
+   "path": "answers/gold-and-global/KB04-what-if-gold-is-already-held-outside-mutual.md",
+   "topic": "gold-and-global"
+  },
+  {
+   "kind": "answer",
+   "id": "KB05",
+   "title": "What if an instruction refers to an inactive or nonexistent SIP?",
+   "path": "answers/sips/KB05-what-if-an-instruction-refers-to-an-inactive.md",
+   "topic": "sips"
+  },
+  {
+   "kind": "answer",
+   "id": "KB06",
+   "title": "Will the plan guarantee growth?",
+   "path": "answers/membership-and-support/KB06-will-the-plan-guarantee-growth.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB07",
+   "title": "How should a trust-only message be answered?",
+   "path": "answers/membership-and-support/KB07-how-should-a-trust-only-message-be-answered.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB08",
+   "title": "Which plan takes priority when Prime and Elite Rebalancing differ?",
+   "path": "answers/plans-and-execution/KB08-which-plan-takes-priority-when-prime-and-elite.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB09",
+   "title": "Should a restricted SIP be cancelled before setting up its replacement?",
+   "path": "answers/sips/KB09-should-a-restricted-sip-be-cancelled-before-setting.md",
+   "topic": "sips"
+  },
+  {
+   "kind": "answer",
+   "id": "KB10",
+   "title": "Why retain a fund ranked below the top three?",
+   "path": "answers/funds/KB10-why-retain-a-fund-ranked-below-the-top.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB11",
+   "title": "What if investments are earmarked for a near-term goal or another adviser?",
+   "path": "answers/emergency-and-other-assets/KB11-what-if-investments-are-earmarked-for-a-near.md",
+   "topic": "emergency-and-other-assets"
+  },
+  {
+   "kind": "answer",
+   "id": "KB12",
+   "title": "Does refreshing the portfolio recreate the strategy?",
+   "path": "answers/plans-and-execution/KB12-does-refreshing-the-portfolio-recreate-the-strategy.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB13",
+   "title": "How should expense ratios and market-cap exposure be explained?",
+   "path": "answers/funds/KB13-how-should-expense-ratios-and-market-cap-exposure.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB14",
+   "title": "What if the member says thanks but asks another question?",
+   "path": "answers/membership-and-support/KB14-what-if-the-member-says-thanks-but-asks.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB15",
+   "title": "Does a reset or an exclusion change the denominator?",
+   "path": "answers/plans-and-execution/KB15-does-a-reset-or-an-exclusion-change-the.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB16",
+   "title": "How should a switch rationale be explained?",
+   "path": "answers/funds/KB16-how-should-a-switch-rationale-be-explained.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB17",
+   "title": "How do we close a Prime reply and explain reviews?",
+   "path": "answers/membership-and-support/KB17-how-do-we-close-a-prime-reply-and.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB18",
+   "title": "How should an emergency corpus be kept alongside Prime?",
+   "path": "answers/emergency-and-other-assets/KB18-how-should-an-emergency-corpus-be-kept-alongside.md",
+   "topic": "emergency-and-other-assets"
+  },
+  {
+   "kind": "answer",
+   "id": "KB19",
+   "title": "How should a broad request to explain the plan be answered?",
+   "path": "answers/plans-and-execution/KB19-how-should-a-broad-request-to-explain-the.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB20",
+   "title": "Why does Prime focus on mutual funds, and what about other assets?",
+   "path": "answers/emergency-and-other-assets/KB20-why-does-prime-focus-on-mutual-funds-and.md",
+   "topic": "emergency-and-other-assets"
+  },
+  {
+   "kind": "answer",
+   "id": "KB21",
+   "title": "What if the member asks for advice but their latest plan is not yet available?",
+   "path": "answers/plans-and-execution/KB21-what-if-the-member-asks-for-advice-but.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB22",
+   "title": "Why is there no global allocation despite a Yes preference in a portfolio below Rs 5 lakh?",
+   "path": "answers/gold-and-global/KB22-why-is-there-no-global-allocation-despite-a.md",
+   "topic": "gold-and-global"
+  },
+  {
+   "kind": "answer",
+   "id": "KB23",
+   "title": "How should STCG, LTCG and the annual equity LTCG exemption be explained?",
+   "path": "answers/tax/KB23-how-should-stcg-ltcg-and-the-annual-equity.md",
+   "topic": "tax"
+  },
+  {
+   "kind": "answer",
+   "id": "KB24",
+   "title": "How do existing gold or global SIPs fit the Ideal SIP Plan's parking target?",
+   "path": "answers/gold-and-global/KB24-how-do-existing-gold-or-global-sips-fit.md",
+   "topic": "gold-and-global"
+  },
+  {
+   "kind": "answer",
+   "id": "KB25",
+   "title": "How much of a portfolio can one fund hold before the plan trims it?",
+   "path": "answers/funds/KB25-how-much-of-a-portfolio-can-one-fund.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB26",
+   "title": "How do we address a fresh lump sum or a request to buy one preferred fund?",
+   "path": "answers/plans-and-execution/KB26-how-do-we-address-a-fresh-lump-sum.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB27",
+   "title": "What if a member asks for a more balanced allocation?",
+   "path": "answers/funds/KB27-what-if-a-member-asks-for-a-more.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB28",
+   "title": "Why can the Missed Gains comparison differ from the Allocation Plan?",
+   "path": "answers/plans-and-execution/KB28-why-can-the-missed-gains-comparison-differ-from.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB29",
+   "title": "How should the reply handle execution, scope and fresh-money questions?",
+   "path": "answers/plans-and-execution/KB29-how-should-the-reply-handle-execution-scope-and.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB30",
+   "title": "How should we explain global exposure and the GIFT City route?",
+   "path": "answers/gold-and-global/KB30-how-should-we-explain-global-exposure-and-the.md",
+   "topic": "gold-and-global"
+  },
+  {
+   "kind": "answer",
+   "id": "KB31",
+   "title": "Does switching, splitting an SIP or taking profits affect compounding?",
+   "path": "answers/funds/KB31-does-switching-splitting-an-sip-or-taking-profits.md",
+   "topic": "funds"
+  },
+  {
+   "kind": "answer",
+   "id": "KB32",
+   "title": "What if a withdrawal schedule cannot be followed or the remaining amount looks wrong?",
+   "path": "answers/plans-and-execution/KB32-what-if-a-withdrawal-schedule-cannot-be-followed.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB33",
+   "title": "How should we handle an invoice, refund, missing investment or failed fix?",
+   "path": "answers/membership-and-support/KB33-how-should-we-handle-an-invoice-refund-missing.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB34",
+   "title": "Do I have to move my holdings, and can Prime see my other account?",
+   "path": "answers/plans-and-execution/KB34-do-i-have-to-move-my-holdings-and.md",
+   "topic": "plans-and-execution"
+  },
+  {
+   "kind": "answer",
+   "id": "KB35",
+   "title": "How do we answer questions about personalisation, Power Age or an app roadmap?",
+   "path": "answers/membership-and-support/KB35-how-do-we-answer-questions-about-personalisation-power.md",
+   "topic": "membership-and-support"
+  },
+  {
+   "kind": "answer",
+   "id": "KB36",
+   "title": "Are you planning to include SIFs in the Allocation Strategy?",
+   "path": "answers/emergency-and-other-assets/KB36-are-you-planning-to-include-sifs-in-the.md",
+   "topic": "emergency-and-other-assets"
+  },
+  {
+   "kind": "answer",
+   "id": "X-01",
+   "title": "Reply decisions that apply across topics",
+   "path": "answers/cross-topic/reply-decisions.md",
+   "topic": "cross-topic"
+  },
+  {
+   "kind": "data",
+   "id": "D-01",
+   "title": "Customer 360: where data lives and how to read it",
+   "path": "data-guide/customer360-lookup.md",
+   "topic": ""
+  },
+  {
+   "kind": "app",
+   "id": "APP-01",
+   "title": "App paths named in the guidance",
+   "path": "app-guide/app-paths.md",
+   "topic": ""
+  },
+  {
+   "kind": "routing",
+   "id": "RT-01",
+   "title": "Who handles what and when to hand off",
+   "path": "routing/handoffs.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX01",
+   "title": "Direct reviewer supplied trust reply",
+   "path": "examples/EX01-direct-reviewer-supplied-trust-reply.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX02",
+   "title": "Reviewer supplied explanation of large cap and flexi cap",
+   "path": "examples/EX02-reviewer-supplied-explanation-of-large-cap-and-flexi.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX03",
+   "title": "Historical reply on fund count and protecting profits",
+   "path": "examples/EX03-historical-reply-on-fund-count-and-protecting-profits.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX05",
+   "title": "Candidate founder pattern on fund count and overlap",
+   "path": "examples/EX05-candidate-founder-pattern-on-fund-count-and-overlap.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX06",
+   "title": "Accepted final: retaining the designated gold-parking structure",
+   "path": "examples/EX06-accepted-final-retaining-the-designated-gold-parking-structure.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX07",
+   "title": "Reviewer-endorsed closing after a plan explanation",
+   "path": "examples/EX07-reviewer-endorsed-closing-after-a-plan-explanation.md",
+   "topic": ""
+  },
+  {
+   "kind": "example",
+   "id": "EX-PRACTICE",
+   "title": "Illustrative reply patterns (fictional)",
+   "path": "examples/practice-patterns.md",
+   "topic": ""
+  },
+  {
+   "kind": "open",
+   "id": "OQ-FLAGS",
+   "title": "Flags: not settled, do not reuse automatically",
+   "path": "open-questions/flags.md",
+   "topic": ""
+  },
+  {
+   "kind": "check",
+   "id": "CHK-REG",
+   "title": "Regression cases",
+   "path": "checks/regression-cases.md",
+   "topic": ""
+  },
+  {
+   "kind": "skill",
+   "id": "S-06",
+   "title": "Learn from reviewer feedback",
+   "path": "skills/06-learn-from-feedback.md",
+   "topic": ""
+  }
+ ]
+}
