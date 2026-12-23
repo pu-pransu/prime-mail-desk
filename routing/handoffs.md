@@ -25,3 +25,13 @@ Before requesting transaction details or a screenshot, identify what the team is
 ## Owner decision (Pransu, 23 Dec 2026): "Is this person really from PowerUp?"
 
 When a member asks whether a caller, sender or named person is genuinely from PowerUp, do not decide it in the draft and do not add security warnings on your own. In the internal note, ask the reviewer to confirm whether that person is from PowerUp and contacted this member. Draft a one-line confirmation (for example "Aslam is from PowerUp Money. He will be assisting you with the investment process.") marked in the note as "send only after the reviewer confirms". If the reviewer says the person is not from PowerUp, the reviewer decides the reply.
+
+## Owner decision (Pransu, 23 Dec 2026): member writes about an older plan
+
+First compare the email date with the plan dates (data-guide/customer360-lookup.md) to see whether the member is talking about the latest plan. If they are, answer normally. If they are talking about an older plan:
+
+1. **The member asks why the plan changed** (for example "why did fund X become fund Y" or "what is different between my old and new plan"): compare the older and newer risk questionnaire and preference answers. The Strategy and Preferences tabs keep older rows; superseded rows are marked INVALID but keep their answers.
+   - If the answers changed, explain the change from them in the reply yourself.
+   - If the answers are exactly the same (found in the data, or the member says nothing changed) and the plan data does not explain why the funds are different, do not guess. Write no reasons in the reply. In the internal note, ask the reviewer to tag Sujeet to answer this email.
+   - If the older answers are not in the case input, ask the reviewer in the internal note to check the older questionnaires, and do not guess the reason in the reply.
+2. **Any other question about an older plan:** answer it yourself from the latest plan, and say briefly that the plan has since been updated.
