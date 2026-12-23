@@ -2,6 +2,12 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Eval baseline and E20 answer key
+
+- evals/results.md: first baseline on the anonymised set, 4.43/5, one must-not fail (E08).
+- evals/cases/E20: answer key follows Pransu's decision (decision card, 23 Dec 2026): offer a different risk profile and ask for the confirmation email only if the member insists; a first ask gets the explanation of the current profile. KB27 already says this.
+- Approved by: Pransu (23 Dec 2026).
+
 ## 2026-12-23 · Evals (the exam)
 
 - evals/ (new): 20 anonymised test cases (E01–E10 from the first PMD test, E11–E20 from the fresh test), each with the email, plan facts where needed, must-include and must-not points, and a length band; evals/README.md (how and when to run), evals/scoring.md (0 to 5, fail on any must-not), evals/results.md (baselines 3.65 and 3.95 from the original PII cases).

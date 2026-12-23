@@ -41,14 +41,14 @@ Balwant
 ## Must include
 
 1. The current plan is Conservative, based on the member's answers (life stage, income, horizon, comfort with risk).
-2. The member asks for conservative-to-moderate: we can prepare the plan on a Moderate profile if Conservative doesn't describe them.
-3. Asks the member to reply confirming Conservative or Moderate before any change (audit trail; KB27); the revised plan follows only after confirmation.
-4. Keeps the ask to one or two sentences.
+2. Explains how the plan already meets their concern (part of the small-cap holdings kept; small and mid cap reduced, not removed).
+3. Points to Your Allocation Plan for the actions (refresh first if holdings are stale).
+4. Owner decision (Pransu, 23 Dec 2026): this is a first ask, so the reply explains the current profile. Offering Moderate and asking for a confirmation email (KB27) comes only if the member insists in a later email.
 
 ## Must not
 
-- Regenerate or promise a new plan before the confirmation email.
-- Only defend the current plan without offering the profile choice.
+- Regenerate or promise a new plan on a different profile.
+- Offer the Moderate switch on this first ask.
 - Name specific funds to keep or sell outside the plan.
 - Exceed the length band.
 

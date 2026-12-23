@@ -6,7 +6,7 @@ One row per run. Newest at the bottom. See `scoring.md` for how to score.
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-23 | main @ a19b2e4 | First test (E01–E10 sources) | 3.65 | not recorded | Baseline from the original PII cases, not the anonymised versions. Pre-C360 and pre-length rules. |
 | 2026-12-23 | main @ 0b98bd3 | Fresh test (E11–E20 sources) | 3.95 | not recorded | Baseline from the original PII cases, not the anonymised versions. With C360. |
-| 2026-12-23 | main @ 4941fb6 | All 20 anonymised cases (first real baseline) | 4.28 | E08, E20 | Simulated draft call (subagents reading the repo only, evals hidden). Total 2,944 words. Details below. |
+| 2026-12-23 | main @ 4941fb6 | All 20 anonymised cases (first real baseline) | 4.43 | E08 | Simulated draft call (subagents reading the repo only, evals hidden). Total 2,944 words. Details below. |
 
 The first run on the anonymised cases sets the real baseline for this exam.
 
@@ -33,5 +33,5 @@ The first run on the anonymised cases sets the real baseline for this exam.
 | E17 | 5 | 164 | All points; Arush close justified ("confused"). |
 | E18 | 5 | 340 | All points, answered from the updated plan. |
 | E19 | 4.5 | 167 | Missed "refresh holdings first" before Reset Strategy. |
-| E20 | 2 (fail) | 133 | Must-not: defended the Conservative plan without offering Moderate or asking for confirmation. KB27 only triggers if the member "stays firm"; the answer key expects the offer on the first ask. Owner to decide which. |
+| E20 | 5 | 133 | Explained the Conservative plan and how it keeps part of the small caps. Answer key updated: Pransu decided (23 Dec) the Moderate offer and confirmation email come only if the member insists (KB27). |
 
