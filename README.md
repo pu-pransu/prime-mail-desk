@@ -22,6 +22,7 @@ Every draft is a fresh API call that reads **this whole repo** plus the customer
 | `changelog/` | Every knowledge change: what, why, who approved |
 | `index.json` | List of every entry (id, title, path, topic) |
 | `docs/` | Notes for the server and people (C360 lookup, Gmail safety). Not read by the draft call |
+| `evals/` | The exam: 20 anonymised test cases with expected points, a scoring guide and a results log. Run after every knowledge PR. Not read by the draft call |
 
 `SYSTEM.md` is the instruction the draft call starts from.
 
