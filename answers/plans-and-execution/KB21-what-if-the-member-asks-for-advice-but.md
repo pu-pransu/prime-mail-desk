@@ -22,6 +22,10 @@ Reply structure:
 
 Do not imply that the new plan is already ready, quote the superseded plan, mention snapshot dates, or promise automatic rebalancing when the portfolio drifts (D04). Use the 48-hour wording only for a pending reset. If the reset is already more than 48 hours old, or the delay comes from a data or sync problem, do not repeat a timeline: investigate and escalate internally. Source: explicit reviewer instruction of 17 November 2026.
 
+## Owner decision (Pransu, 23 Dec 2026): first plan timing
+
+When a member has submitted the questionnaire and preferences for the first time and asks when the plan will be ready, say it will be ready within 48 hours. Same as a reset. If the member says they have submitted and no plan has appeared after 48 hours, apologise briefly and flag it to the reviewer in the internal note; do not give another fresh deadline on your own.
+
 ## Checks
 
 None recorded yet. The learning step adds a check question here when a reviewer correction touches this answer.

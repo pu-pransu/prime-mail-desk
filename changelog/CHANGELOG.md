@@ -10,6 +10,7 @@ Every knowledge change: date, files, what and why, who approved.
 - Links that pointed to Amee-repo files missing here (qa.md, customer360-data.md, json-review.md, sheet-search-completeness.md, last-run.md) now point to PMD files (skills 02, 04, 05, KB21, data guide, checks).
 - data-guide/customer360-lookup.md: added Pransu's working guide from the User Replies project (Part A building the C360 input, Part B reading it). Approved by Pransu (decision card, 23 Dec 2026).
 - routing/handoffs.md: "is this person from PowerUp" questions go to the reviewer to confirm; draft a one-line confirmation, no added security warning.
+- KB21, flags TIME-001: first plan after a first submission = within 48 hours (Pransu, 23 Dec 2026).
 - Approved by: Pransu (closing rule and Power Age path, 23 Dec 2026).
 
 ## 2026-12-23 · v1 seed
