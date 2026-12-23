@@ -2,6 +2,12 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Member writes about an older plan
+
+- routing/handoffs.md: when the member's email is about an older plan. If they ask why the plan changed, compare old and new questionnaire answers. Changed answers mean we explain. Identical answers with an unexplained fund difference mean the reviewer tags Sujeet. Missing older answers mean the reviewer checks them. Any other question about an older plan: answer from the latest plan.
+- Why: fresh test, where plans newer than the email confused drafts.
+- Approved by: Pransu (23 Dec 2026).
+
 ## 2026-12-23 · Risk-profile change requests
 
 - KB27: a member who insists on a different risk profile can have it, but only after they confirm by email (audit trail for why the profile was chosen). Check question added.
