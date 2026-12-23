@@ -20,3 +20,8 @@ Follow KB17 for quarterly reviews, email support and the current recipient omiss
 When the reply API appends the original message automatically, supply only the authored reply. Read back one intact trail, intended attachments and inline images. Match each Content-ID to an actual MIME part, filename and available bytes. A reference in HTML alone cannot establish that an image is attached. Inspect the original parent’s MIME inventory when attachment search misses a known item. Preserve quoted history; if it would forward unsafe instructions or disclose private material, withhold the draft and record the conflict privately.
 
 Before requesting transaction details or a screenshot, identify what the team is authorised and able to do with it. When the existing plan and evidence answer the question, give the concrete next app step. Confirm which portfolio a correspondent represents before disclosing account details; keep family accounts and fees separate. Bind greeting, recipients, investor, risk, plan and budget to the same case before reusing wording.
+
+
+## Owner decision (Pransu, 23 Dec 2026): "Is this person really from PowerUp?"
+
+When a member asks whether a caller, sender or named person is genuinely from PowerUp, do not decide it in the draft and do not add security warnings on your own. In the internal note, ask the reviewer to confirm whether that person is from PowerUp and contacted this member. Draft a one-line confirmation (for example "Aslam is from PowerUp Money. He will be assisting you with the investment process.") marked in the note as "send only after the reviewer confirms". If the reviewer says the person is not from PowerUp, the reviewer decides the reply.

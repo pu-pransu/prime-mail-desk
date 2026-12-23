@@ -9,6 +9,38 @@ updated: 2026-12-23
 
 In the draft API, the matched customer's Customer 360 rows are supplied with the call. Use this guide to read them correctly. Where two sections differ, the first (Amee project instructions, 23 Dec) is newer.
 
+## Working guide (Pransu's User Replies project, 23 Dec 2026). Use this first.
+
+In a PMD draft call, Claude cannot open the sheets. A person (later the HTML page) finds the member and pastes their rows into the case as C360 data. Part A is for whoever builds that input. Part B is how the draft call reads it. The sections further down give the detail.
+
+### Part A. Building the C360 input (person or HTML page)
+1. Read the whole thread first. Note the sender's email, any phone number or user ID, the funds named and the app screen meant. Members often call the Allocation Plan the "lump sum plan"; don't assume they mean the Lump Sum Advisor tool.
+2. Open the common file (link under Current data below). Tabs: Mapping, Funds, ISIN's, Meta, Lumpsum Plans, Lumpsum Meta. Meta!B1 = last sync time (IST); data refreshes from Snowflake every 3 hours. Never use the frozen sheet starting 1lNcSo76, even as a fallback.
+3. Find the member in Mapping (USER_ID, PU_USER_ID, PHONE, EMAIL, FETCH_DATE, FILE, FILE_LINK). Search by phone (last 10 digits), email (lowercase) or USER_ID / PU_USER_ID. Mapping has 40k+ rows: fetch column ranges (e.g. C2001:C20000) and search the saved output with a script.
+   - Several matches (e.g. spouses on one email): pick the right one from the thread. Never merge accounts.
+   - No match on email: try the name and the part before the @. If nothing beyond the name links them, don't guess; the reply asks for their registered mobile number or email.
+   - No match at all: say so in the case input.
+4. Open FILE_LINK fresh every time (32 user files). Fastest: download the file as xlsx and parse every tab in one pass, filtered by USER_ID. Use only rows with that USER_ID. If the file won't open, report it; don't guess.
+5. Include every tab for that USER_ID: Allocation, Strategy, Preferences, Holdings, Lumpsum (IS_LATEST = TRUE), Journey. Plus the FETCH_DATE from Mapping and Meta!B1.
+6. Never commit any of this to Git.
+
+### Part B. Reading the C360 input in the draft call
+- **Allocation** (the plan): join CONTENT + CONTENT_2 … CONTENT_8 into one string before parsing the JSON. The latest plan is the row with the latest `allocationSnapshotDate`.
+- **Strategy**: risk questionnaire (risk profile, SIP amount). One record updated in place, no history.
+- **Preferences**: one row per submission; INVALID means superseded. Use it to trace what changed across Reset Strategy runs (gold, global, sector exits, debt/arbitrage answer).
+- **Holdings**: live portfolio (current value, invested, exit load, lock-in, XIRR). Use it to check whether recommended switches are already done.
+- **Lumpsum**: Lump Sum Advisor plans, one row per fund per instalment, IS_LATEST = TRUE. Read it whenever lump sums come up.
+- **Journey**: read for context.
+- Always say whether a number comes from the plan snapshot or from live holdings.
+- An old FETCH_DATE means holdings may be stale: flag it.
+- JSON dates are UTC milliseconds: convert to IST.
+- An empty `idealSipAmount` means the app default of Rs 1,00,000/month.
+- In the app, the Allocation Plan's top amounts are live; the bottom sheet (SWP steps) shows static values from when the plan was made.
+- If the member reset recently and no new plan exists yet, don't advise from the old plan; use KB21's holding reply.
+- Use the Funds tab for fund names and inception dates, and the ISIN's tab for ISINs missing from Funds.
+- In the internal note, first explain to the reviewer: the member's portfolio, the plan's recommended changes, and any gaps between what the member says and what the data shows (stale holdings, empty SIP plan, switches already done, a different account).
+- In the email: round rupee amounts (e.g. "around Rs 27K"), answer only what was asked, never invent recommendations, actions, timelines or features.
+
 ## Current data (Amee project instructions)
 
 The old workbook starting 1lNcSo76 is frozen after 19 Nov 2026. Never use it for investor lookups or fallback.
