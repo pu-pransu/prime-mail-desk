@@ -31,7 +31,7 @@ Check correctness and coverage before polish, then the cases in `checks/regressi
 - **Prime scope (NPS, stocks, goals):** KB20, selectively. Infinite only for a relevant need and a verified portfolio above Rs 75 lakh.
 - **Missing SIPs:** Active SIPs route before Your SIP Plan (KB05, skills/03).
 - **Questioned sale:** the rationale first, then the member's actual destination, schedule and cost screen.
-- **Review cadence:** quarterly review wording (KB17).
+- **Review cadence:** "quarterly" or "periodically" are both fine (KB17). No invented interim review.
 - **Direct GIFT City folio:** KB30. Can't be tracked in the app for now; no feature or date promised.
 - **Allocation vs Rebalancing screens:** KB08 opening sentence (skills/04).
 - **AMC rating, external fixed income, global comparison:** KB27, KB20 or KB30, only if the member asked something that makes it relevant.

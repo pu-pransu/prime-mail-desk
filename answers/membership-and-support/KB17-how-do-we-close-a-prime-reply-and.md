@@ -31,7 +31,7 @@ Whenever the next step is in the app, end with the exact screen and action, then
 
 ## Reviews and ongoing management (Amee confirmed)
 
-Prime actively monitors the portfolio, does a full review every quarter and lets the member know if changes are needed. Point to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Advisor for fresh lump sums. End there when this answers the last question.
+Prime actively monitors the portfolio, does a full review every quarter and lets the member know if changes are needed. Point to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Advisor for fresh lump sums. End there when this answers the last question. Owner decision (Pransu, 3 and 23 Dec 2026): "quarterly" and "periodically" are interchangeable for review timing; either is fine.
 
 ## Checks
 

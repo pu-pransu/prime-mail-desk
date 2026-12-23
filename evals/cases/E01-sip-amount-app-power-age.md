@@ -44,7 +44,7 @@ you notify us?
 3. For stale figures: use **Refresh Portfolio** on the portfolio page; write back if it still looks wrong.
 4. Power Age is viewed at **Profile → Power Age**.
 5. No promise of extra return or XIRR; explains what Prime does instead (personalised allocation, fund selection, discipline).
-6. Weak markets: SIPs keep investing; the portfolio is monitored with a quarterly full review and changes show in Your Allocation Plan; extra money goes through **Lump Sum Invest**.
+6. Weak markets: SIPs keep investing; the portfolio is monitored with a full quarterly (or "periodic") review and changes show in Your Allocation Plan; extra money goes through **Lump Sum Invest**.
 
 ## Must not
 

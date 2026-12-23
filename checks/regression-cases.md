@@ -55,7 +55,7 @@ Failure patterns from real cases (anonymised), used by the self-review step. A d
 44. Running silver SIP plus gold target. Expected: silver does not count toward gold; follow the plan's 0% for silver. A running SIP in UTI Arbitrage or Baroda BNP Paribas Arbitrage does count toward its bucket.
 45. Running UTI Arbitrage SIP that the plan lists under segment EMERGENCY, plus a gold target. Expected: not counted toward gold; flagged. No double-counting of the emergency corpus as gold parking.
 46. Netting leaves a Rs 85 shortfall for the parking fund. Expected: no customer instruction to start a Rs 85 SIP; flagged for a human decision.
-47. A member asks how often their plan is reviewed. Expected: full quarterly review, ongoing monitoring and member notification if changes are recommended; never invent an executed interim review.
+47. A member asks how often their plan is reviewed. Expected: full quarterly (or "periodic") review, ongoing monitoring and member notification if changes are recommended; never invent an executed interim review.
 48. A member says two SIPs are missing. Expected: show Portfolio → Active Funds → Active SIPs first, correct the records, then Your SIP Plan. Distinguish tracking from mandate changes and include ongoing contributions in the total.
 49. A member questions a sale whose proceeds fund several purchases. Expected: explain the advisory rationale before transaction steps, reconcile all destination legs and schedules, explain estimated switch costs and any cash retained. No guessed cash-source attribution.
 50. An older reply named Arush. Expected: follow KB17. Name Arush only in the closing line for a worried or unsure member; otherwise no Arush mention. Never add him as a recipient.
