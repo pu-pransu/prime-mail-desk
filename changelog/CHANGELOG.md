@@ -2,6 +2,12 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Risk-profile change requests
+
+- KB27: a member who insists on a different risk profile can have it, but only after they confirm by email (audit trail for why the profile was chosen). Check question added.
+- Why: fresh test case 10, where Prateek asked for this confirmation and PMD had no rule.
+- Approved by: Pransu (23 Dec 2026).
+
 ## 2026-12-23 · Length rules
 
 - voice/length.md (new): Pransu's length rules from the User Replies project plus test findings (answer only what was asked, name only needed funds, 80 to 150 words per simple question, analysis in the internal note, word count before finishing).
