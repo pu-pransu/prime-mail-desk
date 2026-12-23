@@ -2,6 +2,14 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Test web app
+
+- app/ (new): local web page for testing. Subject → Gmail thread (unread, earliest first) → Customer 360 match → draft → corrections → save as a Gmail draft. Safety checks from docs/server-requirements.md are in code. Every draft chain is logged in ~/.pmd/sessions for learning (outside Git).
+- tools/draft.py now uses the same draft call (app/drafter.py). The repo cache lasts 1 hour instead of 5 minutes.
+- docs/test-setup.md: setup steps (API key, Google sign-in, sharing on the office Wi-Fi). tests/: offline tests with fictional data.
+- No knowledge content changed.
+- Approved by: Pransu ("lets make it then", 23 Dec 2026).
+
 ## 2026-12-23 · Eval baseline and E20 answer key
 
 - evals/results.md: first baseline on the anonymised set, 4.43/5, one must-not fail (E08).

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Mail Desk</title>
+<style>
+  :root { --ink:#1d2433; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f7f5; --card:#fff; --accent:#2f5bea; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:baseline; gap:12px; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:17px; margin:0; }
+  header .tag { font-size:12px; color:var(--muted); }
+  header .status { margin-left:auto; font-size:12px; color:var(--muted); display:flex; gap:12px; }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:4px; background:var(--bad); }
+  .dot.on { background:var(--ok); }
+  main { max-width:1180px; margin:0 auto; padding:20px 24px 60px; display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  .full { grid-column: 1 / -1; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; }
+  .row { display:flex; gap:8px; align-items:center; }
+  input[type=text], textarea { width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { resize:vertical; }
+  #email { min-height:360px; font-size:14.5px; }
+  #feedback, #why { min-height:70px; }
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; white-space:nowrap; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .muted { color:var(--muted); font-size:13px; }
+  .list { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  .item { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .item:hover { border-color:#c7cdd8; }
+  .item.sel { border-color:var(--accent); background:#f3f6ff; }
+  .item .meta { color:var(--muted); font-size:12.5px; }
+  pre.thread { white-space:pre-wrap; font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; max-height:460px; overflow:auto; margin:0; background:#fafafa; border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .note { white-space:pre-wrap; font-size:13px; background:#fffbea; border:1px solid #f3e3a1; border-radius:8px; padding:10px; max-height:260px; overflow:auto; }
+  .banner { padding:10px 12px; border-radius:8px; font-size:14px; margin-top:10px; }
+  .banner.info { background:#eef4ff; border:1px solid #cfdcff; }
+  .banner.warn { background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12; }
+  .banner.bad { background:#fef2f2; border:1px solid #fecaca; color:var(--bad); }
+  .banner.ok { background:#f0fdf4; border:1px solid #bbf7d0; color:var(--ok); }
+  .hidden { display:none !important; }
+  .spin { display:inline-block; width:14px; height:14px; border:2px solid #c7d2fe; border-top-color:var(--accent); border-radius:50%; animation:s 1s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  .words { font-size:12.5px; color:var(--muted); }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  table.recent { width:100%; border-collapse:collapse; font-size:13px; }
+  table.recent td { padding:5px 6px; border-top:1px solid var(--line); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prime Mail Desk</h1><span class="tag">test version</span>
+  <div class="status" id="status"></div>
+</header>
+
+<main>
+  <section class="card full">
+    <h2>1 · Find the email</h2>
+    <div class="row">
+      <input type="text" id="subject" placeholder="Paste the email subject" autocomplete="off">
+      <button class="primary" id="findBtn">Find</button>
+    </div>
+    <div id="findMsg"></div>
+    <div class="list" id="threads"></div>
+  </section>
+
+  <section class="card hidden" id="threadCard">
+    <h2>2 · Thread and member</h2>
+    <div id="others"></div>
+    <div id="c360Box" style="margin:10px 0 12px"></div>
+    <details open><summary>Email thread (oldest first)</summary><pre class="thread" id="threadText"></pre></details>
+  </section>
+
+  <section class="card hidden" id="draftCard">
+    <h2>3 · Draft</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="primary" id="draftBtn">Draft reply</button>
+      <span class="muted" id="draftInfo"></span>
+    </div>
+    <div id="draftMsg"></div>
+    <div id="draftArea" class="hidden">
+      <details><summary>Internal note (not sent)</summary><div class="note" id="note"></div></details>
+      <p class="muted" style="margin:10px 0 4px">Email (you can edit it here)</p>
+      <textarea id="email"></textarea>
+      <div class="words" id="words"></div>
+
+      <p class="muted" style="margin:14px 0 4px">Corrections for Claude (it redrafts the whole reply)</p>
+      <textarea id="feedback" placeholder="e.g. Shorter. Don't mention gold. Say the plan updates within 48 hours."></textarea>
+      <div class="row" style="margin-top:8px"><button id="redraftBtn">Redraft with corrections</button></div>
+
+      <p class="muted" style="margin:16px 0 4px">If you edited the email yourself, why? (optional, helps the system learn; leave empty to skip)</p>
+      <textarea id="why"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="saveBtn">Save to Gmail drafts</button>
+        <span class="muted">It never sends. Prateek reviews and sends from Gmail.</span>
+      </div>
+      <div id="saveMsg"></div>
+    </div>
+  </section>
+
+  <section class="card full" id="recentCard">
+    <h2>Recent</h2>
+    <table class="recent" id="recent"></table>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { thread: null, match: null, aiEmail: "", queue: [] };
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "onclick") e.addEventListener("click", v); else e.setAttribute(k, v);
+  }
+  for (const k of kids) e.append(k instanceof Node ? k : document.createTextNode(String(k ?? "")));
+  return e;
+}
+function banner(target, kind, text) { $(target).replaceChildren(text ? el("div", { class: "banner " + kind }, text) : ""); }
+function busy(target, text) { $(target).replaceChildren(el("div", { class: "banner info" }, el("span", { class: "spin" }), text)); }
+
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json().catch(() => ({ error: "Server error " + r.status }));
+  if (!r.ok) throw Object.assign(new Error(data.error || "Error " + r.status), { status: r.status });
+  return data;
+}
+const fmt = (iso) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+async function loadStatus() {
+  try {
+    const s = await api("/api/status");
+    const item = (on, label) => el("span", {}, el("span", { class: "dot" + (on ? " on" : "") }), label);
+    $("status").replaceChildren(item(s.api_key, "API key"), item(s.gmail, "Gmail"), item(s.sheets, "Customer 360"), el("span", {}, s.model));
+    const rows = s.recent.map(r => el("tr", {}, el("td", {}, r.subject || r.thread_id), el("td", {}, r.drafts + " draft" + (r.drafts === 1 ? "" : "s")),
+      el("td", {}, r.saved ? "saved to Gmail" : "not saved"), el("td", {}, "$" + r.cost_usd), el("td", { class: "muted" }, r.updated.replace("T", " "))));
+    $("recent").replaceChildren(...(rows.length ? rows : [el("tr", {}, el("td", { class: "muted" }, "Nothing yet."))]));
+  } catch (e) { $("status").textContent = e.message; }
+}
+
+async function find() {
+  const subject = $("subject").value.trim();
+  if (!subject) return;
+  busy("findMsg", "Searching Prateek's unread mail…");
+  $("threads").replaceChildren();
+  try {
+    const { threads } = await api("/api/find", { subject });
+    if (!threads.length) return banner("findMsg", "warn", "No unread email with that subject.");
+    banner("findMsg", "", "");
+    if (threads.length > 1) banner("findMsg", "info", threads.length + " unread threads match. Starting with the earliest; pick another below if needed.");
+    threads.forEach((t, i) => $("threads").append(el("div", { class: "item" + (i === 0 ? " sel" : ""), "data-id": t.thread_id, onclick: () => openThread(t.thread_id) },
+      el("div", {}, el("div", {}, t.subject), el("div", { class: "meta" }, t.from + " · first unread " + fmt(t.first_unread_at) + " · " + t.messages + " message" + (t.messages > 1 ? "s" : "") + (t.last_is_ours ? " · last message is ours" : ""))))));
+    openThread(threads[0].thread_id);
+  } catch (e) { banner("findMsg", "bad", e.message); }
+}
+
+async function openThread(id, manual) {
+  document.querySelectorAll("#threads .item").forEach(n => n.classList.toggle("sel", n.dataset.id === id));
+  $("threadCard").classList.remove("hidden"); $("draftCard").classList.remove("hidden");
+  $("draftArea").classList.add("hidden"); banner("draftMsg", "", ""); banner("saveMsg", "", "");
+  $("threadText").textContent = ""; busy("c360Box", "Reading the thread and looking up Customer 360…"); $("others").replaceChildren();
+  try {
+    const d = await api("/api/open", { thread_id: id, manual });
+    state.thread = d; state.match = null;
+    $("threadText").textContent = d.thread_text;
+    if (d.last_is_ours) banner("draftMsg", "warn", "The last message in this thread is already our reply.");
+    renderC360(d.c360);
+    if (d.others.length) {
+      const o = d.others[0];
+      $("others").replaceChildren(el("div", { class: "banner warn" }, "There's another unread mail from this member: “" + o.subject + "” (" + fmt(o.first_unread_at) + "). Do it next? (If it asks the same thing, its reply just says it was answered in this thread, once this one is sent.) ",
+        el("button", { onclick: () => { $("subject").value = o.subject; find(); } }, "Do it next")));
+    }
+    $("draftInfo").textContent = d.session.drafts ? d.session.drafts + " earlier draft(s) for this thread · $" + d.session.cost_usd : "";
+  } catch (e) { banner("c360Box", "bad", e.message); }
+}
+
+function renderC360(c) {
+  const box = $("c360Box"); box.replaceChildren();
+  if (c.error) box.append(el("div", { class: "banner bad" }, c.error));
+  const manual = el("div", { class: "row", style: "margin-top:8px" }, el("input", { type: "text", id: "manual", placeholder: "Search C360 by phone, email or user ID" }),
+    el("button", { onclick: async () => { const q = $("manual").value.trim(); if (!q) return; try { renderC360(await api("/api/c360", { manual: q })); } catch (e) { banner("c360Box", "bad", e.message); } } }, "Search"));
+  if (!c.matches || !c.matches.length) {
+    box.append(el("div", { class: "banner warn" }, "No Customer 360 match. The draft will say so if the answer needs the plan."), manual);
+    return;
+  }
+  box.append(el("div", { class: "muted" }, c.matches.length === 1 ? "Member found (" + c.matched_by + "):" : c.matches.length + " accounts match (" + c.matched_by + "). Pick the right one:"));
+  const list = el("div", { class: "list" });
+  c.matches.forEach((m, i) => {
+    const it = el("div", { class: "item", onclick: () => { state.match = m; list.querySelectorAll(".item").forEach(n => n.classList.remove("sel")); it.classList.add("sel"); } },
+      el("div", {}, el("div", {}, m.user_id + (m.pu_user_id ? " · " + m.pu_user_id : "")), el("div", { class: "meta" }, (m.email || "no email") + " · phone …" + (m.phone_last4 || "none") + " · last fetch " + (m.fetch_date || "?"))));
+    list.append(it);
+    if (c.matches.length === 1 && i === 0) { state.match = m; it.classList.add("sel"); }
+  });
+  box.append(list, el("details", {}, el("summary", {}, "Search someone else"), manual));
+}
+
+function showDraft(d) {
+  $("draftArea").classList.remove("hidden");
+  $("note").textContent = d.note || "(none)";
+  $("email").value = d.email || d.raw;
+  state.aiEmail = $("email").value;
+  $("feedback").value = ""; $("why").value = ""; banner("saveMsg", "", "");
+  countWords();
+  const u = d.usage;
+  $("draftInfo").textContent = "Round " + d.round + " · about $" + u.cost_usd + " (" + u.cache_read.toLocaleString() + " cached, " + (u.input + u.cache_write).toLocaleString() + " new input, " + u.output.toLocaleString() + " output tokens) · this thread so far $" + d.session.cost_usd;
+}
+function countWords() {
+  const body = $("email").value.replace(/^Hi[^\n]*\n/, "").replace(/\n\s*Best,[\s\S]*$/, "");
+  const n = (body.match(/\S+/g) || []).length;
+  $("words").textContent = n + " words in the body" + ($("email").value !== state.aiEmail ? " · edited by you" : "");
+}
+
+async function draft(withFeedback) {
+  if (!state.thread) return;
+  const feedback = withFeedback ? $("feedback").value.trim() : "";
+  if (withFeedback && !feedback) return banner("draftMsg", "warn", "Write the corrections first.");
+  if (!state.match && state.thread.c360.matches.length > 1) return banner("draftMsg", "warn", "Pick the member's account first.");
+  $("draftBtn").disabled = $("redraftBtn").disabled = true;
+  busy("draftMsg", withFeedback ? "Redrafting with your corrections… (about 1–2 minutes)" : "Drafting… reading the whole knowledge base (about 1–2 minutes)");
+  try {
+    const d = await api("/api/draft", { thread_id: state.thread.thread_id, match: state.match, feedback, current_email: $("email").value });
+    banner("draftMsg", "", ""); showDraft(d); loadStatus();
+  } catch (e) { banner("draftMsg", "bad", e.message); }
+  finally { $("draftBtn").disabled = $("redraftBtn").disabled = false; }
+}
+
+async function save() {
+  const email = $("email").value.trim();
+  if (!email) return;
+  $("saveBtn").disabled = true; busy("saveMsg", "Checking the thread and saving to Gmail drafts…");
+  try {
+    const r = await api("/api/save", { thread_id: state.thread.thread_id, email, why: $("why").value });
+    $("saveMsg").replaceChildren(el("div", { class: "banner ok" }, "Saved to Gmail drafts. ", el("a", { href: r.gmail_url, target: "_blank", rel: "noopener" }, "Open the thread in Gmail")));
+    loadStatus();
+  } catch (e) { banner("saveMsg", e.status === 409 ? "warn" : "bad", e.message); }
+  finally { $("saveBtn").disabled = false; }
+}
+
+$("findBtn").addEventListener("click", find);
+$("subject").addEventListener("keydown", (e) => { if (e.key === "Enter") find(); });
+$("draftBtn").addEventListener("click", () => draft(false));
+$("redraftBtn").addEventListener("click", () => draft(true));
+$("saveBtn").addEventListener("click", save);
+$("email").addEventListener("input", countWords);
+loadStatus();
+</script>
+</body>
+</html>
