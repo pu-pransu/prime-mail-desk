@@ -18,7 +18,6 @@ These entries are withheld from automatic reuse. They are not conclusions that e
 7. SCOPE-002, SWP accommodation: a bespoke emailed SWP plan was offered despite stated product limitations. The member accepted while wanting the in-app growth plan preserved. This is an outstanding individual commitment, not a generally available Prime feature. Case C0017.
 8. RANGE-001, emergency reserve, general range resolved 17 November 2026: the reviewer now explicitly directs 12 months of living expenses in a separate arbitrage or liquid fund outside the core portfolio. Earlier six-to-ten-month and other ranges remain historical case evidence and do not control new general replies. Named-fund selection still requires authorised advice. See KB18 and D06. Historical case C0020.
 9. METRIC-001, overlap thresholds: numerical thresholds in reviewer material should not be framed as a universal boundary for concentration. Verify the metric and stock weights; manager/style diversification does not guarantee loss protection.
-10. DOC-001, Saurav candidate source: 62 Q&As were captured without underlying email links. Use as a topic map; verify individual claims against original correspondence and current facts. Refund prohibition, NRI restrictions, GIFT taxation/disclosure, rankings, callback commitments and fund minimums require particular care.
 11. LEAK-001, internal commentary in sent body: a reviewer instruction and criticism appeared before the greeting in a sent message. Quarantine the internal text. Add a dedicated final-body scan rather than assuming sent means accepted. Case C0084.
 12. REG-001, expense-ratio explanation: a team reply attributes platform differences to new BER/TER disclosure rules. Verify exact regulation, effective date, scheme share class and data timestamp before using this as the explanation for another member. Case C0096.
 13. IDENTITY-001, disputed holding: a matched account showed a holding the member said belonged to another person. Later PAN information did not settle ownership. Verify source records before building confident numerical advice on that holding. Case C0150.
@@ -35,10 +34,6 @@ These entries are withheld from automatic reuse. They are not conclusions that e
 23. DELIVERY-001, bounced introduction: a sent introduction had delivery failures and later corrected addresses. Verify recipient and actual contact rather than treating a sent message as successful delivery. Case C0390.
 24. CONC-001, single-fund concentration thresholds: the ghostwriting playbook (section 9 and Part X) gives 15% as a warning and 20% as needing review for one fund. The advisory team's plan rule, supplied by Pranshu on 25 November 2026 and recorded as KB25, is a size-based high-exposure cap (22.5% or Rs 20 lakh for portfolios of Rs 2 lakh to 2 crore). Matched plan JSON follows KB25. In investor emails, explain concentration with KB25, not the playbook thresholds, until the owners reconcile the two.
 
-## F024: Sheet position is not identity
-
-A large response's array offsets did not reliably identify physical allocation rows. Exact phone searches and row-level user-ID checks caught the mismatch before drafting. Use exact row evidence; the cause is unproven. Discard misleading derived indexes.
-
 ## F025: Combined count can defeat a consolidation request
 
 A plan may reduce existing holdings and then add different SIP destinations. Report the union of surviving holdings and new destinations, including excluded positions where the customer asks for their total number. An unmet requested fund count needs separate review, not a claim of successful consolidation.
@@ -50,14 +45,3 @@ Case C0157: a bespoke income workbook can use different schemes, corpus or snaps
 ## F027: Direct purchase does not establish app tracking
 
 Successful provider onboarding and payment do not prove automatic sync or later linking within the app. Confirm current tracking support before promising it, and do not repeat unsafe credential-sharing wording from historical concierge emails. Resolved for direct folios by D15 (Pranshu, 11 December 2026): a GIFT City folio opened directly with the fund house, not through the Global Concierge, cannot be tracked in the app. Use KB30.
-
-## F028: External non-read label drift
-
-Final read states can match while historical stars or team labels differ. Preserve live external changes rather than restoring a stale snapshot without evidence of task-caused mutation. Record the differences and distinguish verified read-state preservation from an unsupported claim that every label is identical.
-
-
-## F029: Pending reset proposal collides with an adopted Q&A identifier
-
-Observed 18 November 2026: open PR #3 proposes a new KB20 for pending resets, while current main already uses KB20 for mutual-fund scope. Reconcile the identifier and all cross-references before adoption. Its proposed 48-hour exception remains pending co-owner review under TIME-001; do not treat the open PR as adopted policy. This is a documentation/concurrency finding, not evidence that the proposed reset process was executed or verified. Preserve current main until a human decision and semantic reconciliation.
-
-Resolved 18 November 2026: PR #11 reconciled the pending-reset answer as KB21, leaving KB20 for mutual-fund scope, and recorded the 48-hour scoped exception under TIME-001 as adopted on Pranshu's report of Amee's agreement. PR #3 was closed. The identifier collision no longer applies.

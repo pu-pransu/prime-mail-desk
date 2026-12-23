@@ -2,6 +2,16 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+## 2026-12-23 · Brain clean-up
+
+- Removed operations text from Amee's setup that the draft call never does (Gmail saving, MIME parts, draft concurrency, ops-live, nightly review, chat widgets, sheet-search mechanics): rules/, skills/04-05, routing/handoffs.md, checks/regression-cases.md (9 cases dropped, renumbered), open-questions/flags.md (F024, F028, DOC-001 dropped; F029 resolved).
+- Moved, not deleted: C360 lookup steps to docs/customer360-lookup.md; Gmail safety checks to docs/server-requirements.md (the server enforces them; docs/ is not read by the draft call).
+- Merged duplicates: format and tone into voice/voice-and-format.md (was split across hard rules, voice and skills/04); the three overlapping plan checklists in skills/02 into one; the broad-plan order now lives only in skills/01; KB17 rewritten without the superseded Amee paragraphs; skills/05 owner-correction blocks replaced by pointers to the answer files that already hold them; repeated data notes in the data guide.
+- Fixed conflicts: regression case on Arush and the old in-app closing now follow Pransu's 23 Dec closing rule. routing/handoffs.md: Strategy (risk answers) has no history in C360; only Preferences do.
+- Fixed a broken link in KB20.
+- No advice or answer content changed.
+- Approved by: Pransu ("remove what you think needs to be removed, merge duplicates", 23 Dec 2026).
+
 ## 2026-12-23 · Closing-line check
 
 - skills/05 gate 8: the "Arush and I" close needs words of worry or doubt in the member's email, quoted in the internal note; otherwise "Let us know if there are any queries".

@@ -9,7 +9,7 @@ updated: 2026-12-23
 
 # KB20 · Why does Prime focus on mutual funds, and what about other assets?
 
-Additional source: [Elite Prime positioning reference](elite-prime-positioning-reference.md), supplied 17 November 2026 for selective reuse, not the current email. It explains the Elite/Prime distinction and eight areas of the proposed experience. Future-tense features, estimated fees and market comparisons remain reference claims pending current verification.
+Additional source: [Elite Prime positioning reference](../../product-facts/positioning.md), supplied 17 November 2026 for selective reuse, not the current email. It explains the Elite/Prime distinction and eight areas of the proposed experience. Future-tense features, estimated fees and market comparisons remain reference claims pending current verification.
 
 **Status and source:** Reusable explanation and routing guidance supplied by Amee on 17 November 2026, presented as an earlier reply to adapt wherever relevant. This is a source pattern, not a compulsory full answer, proof of implementation or an endorsed answer for every investor.
 

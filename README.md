@@ -21,6 +21,7 @@ Every draft is a fresh API call that reads **this whole repo** plus the customer
 | `checks/` | Regression cases the self-review step tests against |
 | `changelog/` | Every knowledge change: what, why, who approved |
 | `index.json` | List of every entry (id, title, path, topic) |
+| `docs/` | Notes for the server and people (C360 lookup, Gmail safety). Not read by the draft call |
 
 `SYSTEM.md` is the instruction the draft call starts from.
 
