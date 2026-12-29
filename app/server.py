@@ -253,7 +253,8 @@ def mark():
 def held():
     names = users.names()
     rows = [{"thread_id": s["thread_id"], "subject": s.get("subject", ""), "by": names.get(s.get("state_by"), s.get("state_by")),
-             "at": s.get("state_at")} for s in store.all_sessions() if s.get("state") == "held"]
+             "at": s.get("state_at")} for s in store.all_sessions()
+            if s.get("state") == "held" and s.get("state_by") == me()]
     return jsonify({"held": sorted(rows, key=lambda r: r["at"] or "")})
 
 

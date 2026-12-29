@@ -108,6 +108,9 @@ class Server(unittest.TestCase):
             self.assertEqual((today["sent"], today["held"]), (1, 1))
         self.c.post("/api/logout")
         self.assertEqual(self.c.get("/api/held").status_code, 401)
+        self.c.post("/api/signup", json={"email": "amit@powerup.money", "name": "Amit", "password": "longpassword"})
+        self.assertEqual(self.c.get("/api/held").get_json()["held"], [])   # each person sees only their own holds
+        self.c.post("/api/logout")
         self.assertEqual(self.c.post("/api/login", json={"email": "riya@powerup.money", "password": "x"}).status_code, 401)
 
 
