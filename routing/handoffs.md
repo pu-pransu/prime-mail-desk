@@ -33,3 +33,7 @@ First compare the email date with the plan dates (data-guide/customer360-lookup.
    - If the answers are exactly the same (found in the data, or the member says nothing changed) and the plan data does not explain why the funds are different, do not guess. Write no reasons in the reply. In the internal note, ask the reviewer to tag Sujeet to answer this email.
    - If the older answers (often the risk answers) are not in the case input, ask the reviewer in the internal note to check the older questionnaires, and do not guess the reason in the reply.
 2. **Any other question about an older plan:** answer it yourself from the latest plan, and say briefly that the plan has since been updated.
+
+## Owner decision (Pransu, 29 Dec 2026): member wants to take money out and asks which fund to sell
+
+When a member wants to withdraw a specific amount (for example "I need ₹3 lakh, which fund should I sell?"), do not pick the funds, units or order of sale in the reply, even if the plan data seems to point to an answer. Write a short reply that acknowledges the need and loops in Sujeet: "I am looping in @Sujeet Yadav from our advisory team to review your portfolio and guide you accordingly." In the internal note, ask the reviewer to tag Sujeet Yadav. General facts the member asked about (for example that exit load or tax may apply) can be stated briefly, but no fund-level recommendation.
