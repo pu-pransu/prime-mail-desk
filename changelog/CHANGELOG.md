@@ -3,6 +3,12 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Withdrawal "which fund to sell" goes to Sujeet
+
+- routing/handoffs.md: a member who wants to take out an amount and asks which fund to sell gets a short reply looping in @Sujeet Yadav; no fund-level sell advice in the draft. Evidence: style test 29 Dec (anonymised), where the draft worked out the sale and Prateek's sent reply looped in Sujeet.
+- evals/cases/E21 added.
+- Approved by: Pransu ("that mail should have been passed to sujeet ... ingest that", 29 Dec 2026).
+
 ## 2026-12-29 · Admin view
 
 - app/: admins (PMD_ADMINS in ~/.pmd/config.env) see everyone's dashboard numbers, everyone's On hold and an activity log. Others see only their own numbers, On hold and Recent.
