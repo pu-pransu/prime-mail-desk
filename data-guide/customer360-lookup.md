@@ -15,7 +15,7 @@ The matched customer's Customer 360 rows arrive with the draft call, already loo
 - **Strategy**: risk questionnaire (risk profile, SIP amount). One record updated in place, no history.
 - **Preferences**: one row per submission; INVALID means superseded. Use it to trace what changed across Reset Strategy runs (gold, global, sector exits, debt/arbitrage answer).
 - **Holdings**: live portfolio (current value, invested, exit load, lock-in, XIRR). Use it to check whether recommended switches are already done.
-- **Lumpsum**: Lump Sum Advisor plans, one row per fund per instalment, IS_LATEST = TRUE. Read it whenever lump sums come up.
+- **Lumpsum**: Lump Sum Invest plans, one row per fund per instalment, IS_LATEST = TRUE. Read it whenever lump sums come up.
 - **Journey**: read for context.
 - Always say whether a number comes from the plan snapshot or from live holdings.
 - An old FETCH_DATE means holdings may be stale: flag it.

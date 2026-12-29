@@ -31,7 +31,7 @@ For broader scope questions, draw selectively from these points:
 
 **Reuse boundary:** Select the parts needed by the actual question. Preserve current factual limitations and latest reviewer edits, and keep roadmap, positioning, verified live capability and personal advice separate.
 
-**If the member raises substantial fixed-income savings outside mutual funds.** Those savings may give the member more room to take equity risk. Prime does not assess those external balances when it builds the Allocation Plan. Keep the acknowledgement conditional. Do not infer the member’s risk capacity or prescribe a different equity allocation. For fresh money, point to Lump Sum Advisor. Omit this discussion when outside savings are unrelated. Source: Amee’s 30 November edit.
+**If the member raises substantial fixed-income savings outside mutual funds.** Those savings may give the member more room to take equity risk. Prime does not assess those external balances when it builds the Allocation Plan. Keep the acknowledgement conditional. Do not infer the member’s risk capacity or prescribe a different equity allocation. For fresh money, point to Lump Sum Invest. Omit this discussion when outside savings are unrelated. Source: Amee’s 30 November edit.
 
 ## Money outside mutual funds (owner decision, Pransu, 29 Dec 2026)
 

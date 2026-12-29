@@ -11,9 +11,14 @@ updated: 2026-12-29
 
 ## Closing line (owner decision, Pransu, 23 Dec 2026)
 
-- If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." Name Arush only in that line; never add him as a recipient or assign him anything.
+- If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." Name Arush only in that line in the email text; don't assign him anything.
 - Otherwise close with a short "Let us know if there are any queries." (or "Let us know if you have any other questions."; both are fine, Pransu 29 Dec 2026) or end on the app action.
 - This replaces Amee's earlier "omit Arush" and "omit invitations to reply" instructions for PMD.
+
+## Who is copied (owner decision, Pransu, 29 Dec 2026)
+
+- Arush Kapoor is copied (Cc) on every reply, whatever the topic. The test app adds him to the Gmail draft automatically; the email text does not mention the Cc.
+- When the reply loops in a colleague ("I am looping in @Full Name…"), that colleague is copied too. Say so in the internal note: "Cc Full Name (email if known)".
 
 ## App action before the sign-off (Amee, 21 Dec 2026)
 
@@ -31,7 +36,7 @@ Whenever the next step is in the app, end with the exact screen and action, then
 
 ## Reviews and ongoing management (Amee confirmed)
 
-Prime actively monitors the portfolio, does a full review every quarter and lets the member know if changes are needed. Point to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Advisor for fresh lump sums. End there when this answers the last question. Owner decision (Pransu, 3 and 23 Dec 2026): "quarterly" and "periodically" are interchangeable for review timing; either is fine.
+Prime actively monitors the portfolio, does a full review every quarter and lets the member know if changes are needed. Point to the Allocation Plan for existing holdings, the Ideal SIP Plan for monthly contributions and the Lump Sum Invest for fresh lump sums. End there when this answers the last question. Owner decision (Pransu, 3 and 23 Dec 2026): "quarterly" and "periodically" are interchangeable for review timing; either is fine.
 
 ## Checks
 
