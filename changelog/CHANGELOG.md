@@ -3,6 +3,11 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Learnings page runs skill 06
+
+- skills/06-learn-from-feedback.md: new section 6, the test app's Learnings page runs this skill in bulk and saves approved changes to a branch for a person to merge.
+- Approved by: Pransu (thread reply, 29 Dec 2026: "we should build this so that the repo learns from these iterations").
+
 ## 2026-12-29 · Timing worry gets the Arush line
 
 - KB17, skills/05-self-review.md: a member worried about timing ("I keep buying at market peaks", "should I wait for a dip") counts as worried and gets the Arush closing line.

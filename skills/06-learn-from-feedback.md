@@ -46,3 +46,8 @@ Return: the scope (this draft only, this question, this topic, or every email), 
 ## 5. After approval
 
 Apply the change, add the changelog line, re-draft the case, and re-run the check questions in the same topic folder.
+
+## 6. In the test app
+
+The Learnings page (admins only) runs this skill in bulk: it collects every correction, source comment, edit before saving and sent-reply difference since the last run, proposes changes in this format, asks "why?" when the reason is unclear, and saves approved changes to a new branch with a changelog line. A person merges the branch. See docs/test-setup.md, "Learnings".
+

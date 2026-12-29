@@ -83,6 +83,7 @@
   <button id="heldBtn" style="margin-left:12px">On hold</button>
   <button id="dashBtn" style="margin-left:6px">Dashboard</button>
   <button id="recentBtn" style="margin-left:6px">Recent</button>
+  <button id="learnBtn" style="margin-left:6px" class="hidden">Learnings</button>
   <span class="who" id="who"></span>
   <button id="logoutBtn" style="margin-left:6px">Log out</button>
 </header>
@@ -151,6 +152,12 @@
 <aside class="side wide" id="dashCard" aria-label="Dashboard">
   <div class="row"><h2>Dashboard</h2><button id="dashClose">Close</button></div>
   <div id="dash"></div>
+</aside>
+
+<aside class="side wide" id="learnCard" aria-label="Learnings">
+  <div class="row"><h2>Learnings</h2><button id="learnClose">Close</button></div>
+  <p class="muted">Turns what people changed (corrections in the tool, comments on sources, edits before saving, and the reply actually sent from Gmail) into proposed rules for the repo. Nothing changes until you approve and save.</p>
+  <div id="learn"></div>
 </aside>
 
 <div class="overlay hidden" id="loginBox">
@@ -222,7 +229,7 @@ async function doLogin() {
     $("loginBox").classList.add("hidden"); $("lPass").value = ""; afterLogin();
   } catch (e) { banner("lMsg", "bad", e.message); }
 }
-function afterLogin() { $("who").textContent = me.name + (me.admin ? " · admin" : ""); loadStatus(); }
+function afterLogin() { $("who").textContent = me.name + (me.admin ? " · admin" : ""); $("learnBtn").classList.toggle("hidden", !me.admin); loadStatus(); }
 async function start() {
   me = await api("/api/me");
   if (!me.email) return showLogin();
@@ -289,6 +296,71 @@ async function loadAdmin() {
     el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Person"), el("th", {}, "Email"), el("th", {}, "Since"))), el("tbody", {}, ...(heldRows.length ? heldRows : empty(3)))),
     el("p", { class: "muted" }, "Activity log (latest 200)"),
     el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "When"), el("th", {}, "Person"), el("th", {}, "Did"), el("th", {}, "Email"))), el("tbody", {}, ...(actRows.length ? actRows : empty(4)))));
+}
+
+const CHOICE = { approved: "Added (not saved yet)", this_email: "This email only", skipped: "Skipped", saved: "Saved to branch" };
+async function learnCall(path, body, msg) {
+  try { renderLearn(await api(path, body)); } catch (e) { banner("learnMsg", "bad", e.message); }
+}
+async function loadLearn() { busy("learn", "Loading…"); try { renderLearn(await api("/api/learn")); } catch (e) { banner("learn", "bad", e.message); } }
+function renderLearn(d) {
+  const last = d.last_run ? "Last run " + fmt(d.last_run) + ". " : "Never run yet. ";
+  const runBtn = el("button", { class: "primary", onclick: async (ev) => {
+    ev.target.disabled = true; busy("learnMsg", "Reading the changes and the repo… this takes a minute or two.");
+    await learnCall("/api/learn/run", {}); } }, "Find learnings");
+  const approved = d.items.filter(i => i.status === "approved").length;
+  const saveBtn = el("button", { onclick: async (ev) => {
+    ev.target.disabled = true; busy("learnMsg", "Writing the approved rules on a new branch…");
+    try {
+      const r = await api("/api/learn/save", {}); renderLearn(r); const res = r.result;
+      if (!res.ok) return banner("learnMsg", "bad", "Nothing saved: " + res.errors.map(e => e.title + " (" + e.error + ")").join("; "));
+      const kids = ["Saved " + res.saved + " on branch " + res.branch + ". "];
+      if (res.pushed && res.compare_url) kids.push(el("a", { href: res.compare_url, target: "_blank", rel: "noopener" }, "Open the pull request on GitHub"));
+      else kids.push("Push didn't run (" + (res.push_error || "no remote") + "). In Terminal run: ", el("code", {}, res.push_command));
+      if (res.errors.length) kids.push(el("div", {}, "Not saved: " + res.errors.map(e => e.title + " (" + e.error + ")").join("; ")));
+      $("learnMsg").replaceChildren(el("div", { class: "banner " + (res.pushed ? "ok" : "warn") }, ...kids));
+    } catch (e) { banner("learnMsg", "bad", e.message); } } }, "Save " + approved + " approved to a branch");
+  if (!approved) saveBtn.disabled = true;
+  const runInfo = d.runs[0] ? el("div", { class: "muted" }, "Last run looked at " + d.runs[0].threads_looked_at + " emails, " + d.runs[0].cases + " with changes → " + d.runs[0].proposals + " proposals, " + d.runs[0].questions + (d.runs[0].questions === 1 ? " question" : " questions") + " · $" + d.runs[0].cost_usd) : "";
+
+  const cards = d.items.map(i => {
+    const box = el("textarea", { style: "min-height:90px;font-size:13px" }); box.value = i.edited_text || i.text;
+    const pick = (status) => learnCall("/api/learn/decide", { id: i.id, status, text: box.value });
+    return el("div", { class: "card", style: "margin:10px 0;padding:12px 14px" + (i.status === "approved" ? ";border-color:var(--ok)" : "") },
+      el("div", {}, el("b", {}, i.title)),
+      el("div", { class: "muted" }, i.file + " · " + ({ replace: "changes a passage", append: "adds at the end", new_file: "new file" }[i.action] || i.action) + (i.status === "approved" ? " · added, not saved yet" : "")),
+      el("p", { style: "margin:6px 0;font-size:13.5px" }, i.why),
+      i.warning ? el("div", { class: "banner warn" }, i.warning) : "",
+      i.conflicts && i.conflicts.toLowerCase() !== "none" ? el("div", { class: "banner warn" }, "Conflict: " + i.conflicts) : "",
+      i.action === "replace" ? el("details", {}, el("summary", {}, "Text it replaces"), el("pre", { class: "thread", style: "max-height:160px" }, i.find)) : "",
+      box,
+      el("div", { class: "muted" }, "From: " + (i.evidence_subjects || []).join(" · ")),
+      i.check_question ? el("div", { class: "muted" }, "Check: " + i.check_question) : "",
+      el("div", { class: "row", style: "margin-top:8px;justify-content:flex-start;gap:8px" },
+        el("button", { class: i.status === "approved" ? "" : "primary", onclick: () => pick("approved") }, i.status === "approved" ? "Update wording" : "Add to repo"),
+        el("button", { onclick: () => pick("this_email") }, "This email only"),
+        el("button", { onclick: () => pick("skipped") }, "Skip"),
+        i.status === "approved" ? el("button", { onclick: () => pick("pending") }, "Undo") : ""));
+  });
+  const qs = d.questions.map(q => {
+    const box = el("input", { type: "text", placeholder: "Why? (your answer is used in the next run)" });
+    return el("div", { class: "card", style: "margin:10px 0;padding:12px 14px;background:#fffbea" },
+      el("div", {}, el("b", {}, q.question)), el("div", { class: "muted" }, (q.subject ? q.subject + " · " : "") + q.context),
+      el("div", { class: "row", style: "margin-top:6px" }, box,
+        el("button", { class: "primary", onclick: () => learnCall("/api/learn/answer", { id: q.id, answer: box.value }) }, "Send"),
+        el("button", { onclick: () => learnCall("/api/learn/answer", { id: q.id, answer: "" }) }, "Skip")));
+  });
+  const decided = d.decided.map(i => el("tr", {}, el("td", {}, i.title), el("td", { class: "muted" }, i.file), el("td", {}, CHOICE[i.status] || i.status), el("td", { class: "muted" }, nameOf(i.decided_by))));
+  const oneOff = d.one_off.map(o => el("li", { class: "muted" }, o.summary));
+  $("learn").replaceChildren(
+    el("div", { class: "row", style: "justify-content:flex-start;gap:10px" }, runBtn, saveBtn),
+    el("div", { class: "muted", style: "margin-top:6px" }, last + d.new_threads + " email" + (d.new_threads === 1 ? "" : "s") + " worked on since then."), runInfo,
+    el("div", { id: "learnMsg" }),
+    ...(qs.length ? [el("h2", { style: "margin-top:18px" }, "Questions for you"), ...qs] : []),
+    el("h2", { style: "margin-top:18px" }, "Proposed rules"),
+    ...(cards.length ? cards : [el("div", { class: "muted" }, "Nothing waiting. Press Find learnings after the team has worked on some emails.")]),
+    ...(oneOff.length ? [el("details", { style: "margin-top:14px" }, el("summary", {}, "One-off edits it did not turn into rules (" + oneOff.length + ")"), el("ul", {}, ...oneOff))] : []),
+    ...(decided.length ? [el("details", { style: "margin-top:8px" }, el("summary", {}, "Decided earlier"), el("table", { class: "dash" }, el("tbody", {}, ...decided)))] : []));
 }
 
 async function find() {
@@ -409,13 +481,15 @@ async function save() {
   finally { $("saveBtn").disabled = false; }
 }
 
-const panels = ["recentCard", "heldCard", "dashCard"];
+const panels = ["recentCard", "heldCard", "dashCard", "learnCard"];
 function openPanel(id) { panels.forEach(p => $(p).classList.toggle("open", p === id && !$(p).classList.contains("open"))); }
 $("recentBtn").addEventListener("click", () => openPanel("recentCard"));
 $("heldBtn").addEventListener("click", () => { openPanel("heldCard"); loadHeld(); });
 $("dashBtn").addEventListener("click", () => { openPanel("dashCard"); loadDash(); });
 $("heldClose").addEventListener("click", () => $("heldCard").classList.remove("open"));
 $("dashClose").addEventListener("click", () => $("dashCard").classList.remove("open"));
+$("learnBtn").addEventListener("click", () => { openPanel("learnCard"); loadLearn(); });
+$("learnClose").addEventListener("click", () => $("learnCard").classList.remove("open"));
 $("holdBtn").addEventListener("click", () => mark("held"));
 $("sentBtn").addEventListener("click", () => mark("sent"));
 $("logoutBtn").addEventListener("click", async () => { await api("/api/logout", {}); showLogin(); });
