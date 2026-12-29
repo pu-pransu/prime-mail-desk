@@ -4,7 +4,7 @@ title: "How do we close a Prime reply and explain reviews?"
 topic: membership-and-support
 status: current
 source: amee-repo knowledge/qa.md @ e414467
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 # KB17 · How do we close a Prime reply and explain reviews?
@@ -12,7 +12,7 @@ updated: 2026-12-23
 ## Closing line (owner decision, Pransu, 23 Dec 2026)
 
 - If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." Name Arush only in that line; never add him as a recipient or assign him anything.
-- Otherwise close with a short "Let us know if there are any queries." or end on the app action.
+- Otherwise close with a short "Let us know if there are any queries." (or "Let us know if you have any other questions."; both are fine, Pransu 29 Dec 2026) or end on the app action.
 - This replaces Amee's earlier "omit Arush" and "omit invitations to reply" instructions for PMD.
 
 ## App action before the sign-off (Amee, 21 Dec 2026)
@@ -35,5 +35,5 @@ Prime actively monitors the portfolio, does a full review every quarter and lets
 
 ## Checks
 
-- A worried or unsure member: does the close say Arush and Prateek are here over email? A routine question: does it end with "Let us know if there are any queries" or the app action, without naming Arush?
+- A worried or unsure member: does the close say Arush and Prateek are here over email? A routine question: does it end with a short "let us know" line or the app action, without naming Arush?
 - Does the reply avoid offering a call or meeting?

@@ -19,7 +19,7 @@ Check correctness and coverage before polish, then the cases in `checks/regressi
 6. **Current claims:** tax, availability, eligibility, fees, review cadence and monitoring are verified or withheld. Parking is never described as actual gold or global exposure.
 7. **Length** (`voice/length.md`): only what was asked, only the funds needed, 80 to 150 words for one question and roughly 60 to 80 more per extra question; analysis in the internal note. Count the words and cut what doesn't answer a question.
 8. **Voice and format** (`voice/voice-and-format.md`): warm, concise, concrete, a clear practical step; no guarantee or unsupported reassurance; Hi first name, short paragraphs, no tables or dashes; Best, Prateek; no internal comments in the email.
-9. **Closing** (KB17): "Arush and I are here over email" only if the member's email shows worry or doubt about the plan (words like worried, confused, not sure, losing money, should I stop). For a calm question, close with "Let us know if there are any queries" or the app action. In the internal note, name the words that justified the Arush line, or drop it. Never offer a call.
+9. **Closing** (KB17): "Arush and I are here over email" only if the member's email shows worry or doubt about the plan (words like worried, confused, not sure, losing money, should I stop). For a calm question, close with "Let us know if there are any queries" (or "...if you have any other questions") or the app action. In the internal note, name the words that justified the Arush line, or drop it. Never offer a call.
 
 ## Topic checks (when triggered)
 
