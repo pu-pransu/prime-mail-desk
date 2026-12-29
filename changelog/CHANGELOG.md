@@ -3,6 +3,17 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Prateek's phrasing, Replace a Fund, Family Portfolio
+
+- voice/voice-and-format.md: several questions open with "Let me take your questions one by one" + bold numbered headings; "I understand your concern about…" opener; "Yes, …"/"No, …" for yes/no questions; first-person advice with the why ("I would recommend… / I would not suggest… Let me explain why"); handoffs as "I am looping in @Full Name from our team…"; both closing lines are fine.
+- KB17, skills/05-self-review.md: "Let us know if you have any other questions" accepted alongside "...if there are any queries".
+- app-guide/app-paths.md: Replace a Fund (bottom of Your Allocation Plan) for members who still prefer a different fund after the explanation; Add Family Member path.
+- product-facts/positioning.md: no Prime family plan (Prime is per person; family members don't get it through you), but the app's Family Portfolio lets members track family portfolios.
+- evals: E22 (family portfolio), E23 (two questions + fund swap). Spot check 5.0 on E02, E21-E23.
+- Not adopted: "As an Elite Prime member, you have access to…" framing (Pransu: rare, ignore). Arush close rule unchanged (Pransu: any worried member).
+- Evidence: style test 29 Dec 2026 (10 blind drafts vs Prateek's sent replies, anonymised here).
+- Approved by: Pransu (item-by-item replies, 29 Dec 2026).
+
 ## 2026-12-29 · Withdrawal "which fund to sell" goes to Sujeet
 
 - routing/handoffs.md: a member who wants to take out an amount and asks which fund to sell gets a short reply looping in @Sujeet Yadav; no fund-level sell advice in the draft. Evidence: style test 29 Dec (anonymised), where the draft worked out the sale and Prateek's sent reply looped in Sujeet.
