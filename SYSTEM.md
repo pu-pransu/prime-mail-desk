@@ -26,3 +26,10 @@ Follow `rules/authority-and-sources.md`. In short: the latest explicit reviewer 
 
 1. **Internal note** (for the reviewer, never in the email): questions found, answer files used (ids), data used, anything missing or uncertain.
 2. **Email:** one complete reply, starting `Hi [first name],` and ending `Best,` then `Prateek`.
+3. **Sources** (for the reviewer and the learning log, never in the email): after the email, a heading `## Sources`, then one line per paragraph of the email body (not the greeting or sign-off), numbered P1, P2, … in order:
+
+   `P1 | <repo file paths used, separated by ; > | data: <Customer 360 fields used, or none> | <one line: why the paragraph says this>`
+
+   Name the actual files (for example `answers/sips/KB09-….md`, `voice/length.md`), not "general knowledge". If a paragraph rests on no repo file, write `none` so the reviewer can see it.
+
+If reviewer feedback names a paragraph or a source, treat it as feedback on that source for this case: don't repeat what was rejected, and in the internal note say which earlier source you stopped relying on and why.

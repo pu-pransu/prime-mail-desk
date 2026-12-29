@@ -2,6 +2,13 @@
 
 Every knowledge change: date, files, what and why, who approved.
 
+
+## 2026-12-29 · Source log per paragraph
+
+- SYSTEM.md: after the email, the draft call writes a `## Sources` block: one line per email paragraph with the repo files used, the Customer 360 fields used and why. Feedback that names a paragraph or source is treated as feedback on that source.
+- app/: the page shows the sources table under the draft with a comment box per row; comments go back with the sources they point at on redraft; every round's sources and source feedback are logged in ~/.pmd/sessions, so the learning step can group feedback by file.
+- Approved by: Pransu (asked for a log of what each answer referred to, 29 Dec 2026).
+
 ## 2026-12-23 · Test web app
 
 - app/ (new): local web page for testing. Subject → Gmail thread (unread, earliest first) → Customer 360 match → draft → corrections → save as a Gmail draft. Safety checks from docs/server-requirements.md are in code. Every draft chain is logged in ~/.pmd/sessions for learning (outside Git).

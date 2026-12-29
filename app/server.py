@@ -128,14 +128,26 @@ def draft():
 
     feedback = (body.get("feedback") or "").strip()
     edited = (body.get("current_email") or "").strip()
-    if session["drafts"] and feedback:
+    source_fb = []
+    if session["drafts"]:
+        by_p = {s["p"]: s for s in session["drafts"][-1].get("sources", [])}
+        for f in body.get("source_feedback") or []:
+            comment = (f.get("comment") or "").strip()
+            if comment:
+                src = by_p.get(f.get("p"), {})
+                source_fb.append({"p": f.get("p"), "comment": comment,
+                                  "files": src.get("files", []), "data": src.get("data", "")})
+    redraft = bool(feedback or source_fb)
+    if session["drafts"] and redraft:
         last = session["drafts"][-1]
         last["feedback"] = feedback
+        last["source_feedback"] = source_fb
         if edited and edited != last["email"].strip():
             last["edited_on_page"] = edited
-    history = [{"draft": (d.get("edited_on_page") or d["raw"]), "feedback": d.get("feedback")}
-               for d in session["drafts"] if d.get("feedback")]
-    if not feedback:  # a fresh draft starts a new chain
+    history = [{"draft": (d.get("edited_on_page") or d["raw"]), "feedback": d.get("feedback"),
+                "source_feedback": d.get("source_feedback")}
+               for d in session["drafts"] if d.get("feedback") or d.get("source_feedback")]
+    if not redraft:  # a fresh draft starts a new chain
         history = []
         if session["drafts"]:
             session["drafts"][-1].setdefault("abandoned", True)
