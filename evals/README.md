@@ -8,11 +8,11 @@ The draft call never reads this folder (`evals/` is not in `KNOWLEDGE_DIRS` in `
 
 | Path | What it holds |
 | --- | --- |
-| `cases/E01-…` to `cases/E23-…` | One case each: front matter, anonymised email, anonymised plan facts (when needed), must include, must not, length band, reference paraphrase |
+| `cases/E01-…` to `cases/E25-…` | One case each: front matter, anonymised email, anonymised plan facts (when needed), must include, must not, length band, reference paraphrase |
 | `scoring.md` | How to score a draft (0 to 5, pass/fail rules) |
 | `results.md` | Results log: one row per run |
 
-E01 to E10 come from the first PMD test (23 Dec 2026), E11 to E20 from the fresh test the same day, E21 to E23 from the style test (29 Dec 2026). Expected points follow the current repo where owner decisions after those tests differ from Prateek's original reply (closing line, risk-profile confirmation, 48-hour first plan, older-plan emails, reviewer confirmation of colleagues).
+E01 to E10 come from the first PMD test (23 Dec 2026), E11 to E20 from the fresh test the same day, E21 to E23 from the style test and E24 to E25 from round 1 (29 Dec 2026). Expected points follow the current repo where owner decisions after those tests differ from Prateek's original reply (closing line, risk-profile confirmation, 48-hour first plan, older-plan emails, reviewer confirmation of colleagues).
 
 ## How to run it
 
@@ -54,7 +54,7 @@ The plan facts are a short summary, not real Customer 360 rows. A draft may note
 
 ## Adding a case
 
-Take a real email where the reviewer's correction taught something new. Write it as a new `E24-<slug>.md` (next free number) in the same format. Anonymise first.
+Take a real email where the reviewer's correction taught something new. Write it as a new `E26-<slug>.md` (next free number) in the same format. Anonymise first.
 
 ## Privacy
 

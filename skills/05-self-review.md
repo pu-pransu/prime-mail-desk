@@ -35,4 +35,6 @@ Check correctness and coverage before polish, then the cases in `checks/regressi
 - **Direct GIFT City folio:** KB30. Can't be tracked in the app for now; no feature or date promised.
 - **Allocation vs Rebalancing screens:** KB08 opening sentence (skills/04).
 - **AMC rating, external fixed income, global comparison:** KB27, KB20 or KB30, only if the member asked something that makes it relevant.
+- **Reset Strategy suggested or done:** whenever the reply asks the member to use Reset Strategy or says they have reset, add that the advisory team will prepare a new plan within the next 48 hours (KB21). "New plan" covers both the Allocation Plan and the SIP Plan; no need to spell that out.
+- **"My plan looks Balanced / has debt funds":** check the profile in the plan data before agreeing. UTI Arbitrage in the plan is gold parking and Baroda BNP Paribas Arbitrage is global SIP parking (KB03); they are not a debt allocation. A liquid or arbitrage fund kept from existing holdings may be the emergency fund from the member's preferences.
 - **Withdrawals and settlement:** scheduled or accepted does not mean debited, allotted or credited.
