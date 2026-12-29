@@ -43,3 +43,9 @@ An adaptable positioning sentence is:
 > Elite helps you evaluate your mutual funds, while Prime brings your existing investments, monthly SIPs, fresh lump sums and withdrawals together around the asset allocation recommended for your risk profile and long-term wealth creation.
 
 This sentence is an adapted summary, not an exact approved full reply. Check the applicable live scope before using it. Existing safeguards on goal planning, external assets and the Infinite communication threshold in KB20 continue to apply.
+
+## Family (owner explanation, Pransu, 29 Dec 2026)
+
+- **There is no Prime family plan.** Prime is bought per person; it cannot be bought for the whole family, and family members do not get Prime because one member has it. Each person's Allocation Plan is built for that one investor.
+- **The PowerUp app has a Family Portfolio feature (Add Family Member).** A member can add a family member's portfolio to track their mutual funds in the same app: tap your name at the top of the Profile page → Add Family Member, then complete the verification with their consent (app-guide/app-paths.md).
+- So when a member asks how to see their own and their family's portfolio in one place: yes, they can track it with Add Family Member. Then say plainly that tracking is separate from Prime advice: the family member's portfolio is not covered by the member's Prime plan; that person needs their own Prime membership for a plan.

@@ -7,6 +7,7 @@ One row per run. Newest at the bottom. See `scoring.md` for how to score.
 | 2026-12-23 | main @ a19b2e4 | First test (E01–E10 sources) | 3.65 | not recorded | Baseline from the original PII cases, not the anonymised versions. Pre-C360 and pre-length rules. |
 | 2026-12-23 | main @ 0b98bd3 | Fresh test (E11–E20 sources) | 3.95 | not recorded | Baseline from the original PII cases, not the anonymised versions. With C360. |
 | 2026-12-23 | main @ 4941fb6 | All 20 anonymised cases (first real baseline) | 4.43 | E08 | Simulated draft call (subagents reading the repo only, evals hidden). Total 2,944 words. Details below. |
+| 2026-12-29 | branch @ 8df13dd | Spot check: E21, E22, E23 (new) + E02 (regression) | 5.0 | none | Style-test changes. E21 50 words, looped Sujeet, no fund picks. E22 76 words, Add Family Member + no family Prime. E23 176 words, "one by one" + numbered headings + Replace a Fund + "Yes, I would recommend". E02 194 words, all points, new opener. Full 23-case re-run not done. |
 
 The first run on the anonymised cases sets the real baseline for this exam.
 
