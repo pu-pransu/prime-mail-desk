@@ -61,7 +61,7 @@ Every knowledge change: date, files, what and why, who approved.
 - Why: with C360 data, drafts ran 1.4x to 2.2x Prateek's length.
 - Approved by: Pransu (rules from his project, 23 Dec 2026).
 
-## 2026-12-23 · Fixes from the 10-email test
+## 2026-12-26 · Fixes from the 10-email test
 
 - KB17, voice/voice-and-format.md: owner decision on the closing line. "Arush and I are here over email" only for worried or unsure members; otherwise "Let us know if there are any queries" or the app action. Replaces Amee's "omit Arush" and "no invitation to reply" for PMD. Check questions added to KB17.
 - app-guide/app-paths.md: added Profile → Power Age and Refresh Portfolio; noted Lump Sum Invest = Lump Sum Advisor.
@@ -72,7 +72,7 @@ Every knowledge change: date, files, what and why, who approved.
 - KB21, flags TIME-001: first plan after a first submission = within 48 hours (Pransu, 23 Dec 2026).
 - Approved by: Pransu (closing rule and Power Age path, 23 Dec 2026).
 
-## 2026-12-23 · v1 seed
+## 2026-12-26 · v1 seed
 
 - Seeded from Amee's repo main @ e414467 and Amee's Claude project export (23 Dec 2026). Text copied verbatim and rearranged into PMD's folders.
 - Amee's project memory "Decisions that change the answer" (8 items) added to KB16, KB05, KB01, KB02, KB03, KB12, KB29 and KB17.
