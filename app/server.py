@@ -2,32 +2,74 @@
 
     python -m app.server
 
-Opens on http://localhost:8000. With PMD_PASSWORD set in ~/.pmd/config.env it also listens on the
-office network (http://<this-mac>.local:8000) and asks everyone for that password.
+Opens on http://localhost:8000. Everyone signs up with a @powerup.money email and logs in.
+With PMD_SHARE=1 in ~/.pmd/config.env it also listens on the office network (http://<this-mac>.local:8000).
 """
 from __future__ import annotations
 
-import hmac
+import datetime as dt
 import os
 import traceback
 
-from flask import Flask, Response, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, session as cookie
 
-from . import c360, config, drafter, gmail, store
+from . import analytics, c360, config, drafter, gmail, store, users
 
 config.load_env()
 app = Flask(__name__, static_folder="static")
+app.secret_key = users.secret_key()
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                  PERMANENT_SESSION_LIFETIME=dt.timedelta(days=30))
+OPEN_PATHS = {"/", "/api/signup", "/api/login", "/api/me"}
+INBOX_LABEL = config.setting("PMD_INBOX_LABEL", "Elite Prime Investor")
 
 
 @app.before_request
-def password_gate():
-    pw = config.setting("PMD_PASSWORD")
-    if not pw:
+def login_gate():
+    if request.path in OPEN_PATHS or request.path.startswith("/static/"):
         return None
-    auth = request.authorization
-    if auth and hmac.compare_digest(auth.password or "", pw):
-        return None
-    return Response("Password needed", 401, {"WWW-Authenticate": 'Basic realm="Prime Mail Desk"'})
+    if not cookie.get("user"):
+        return fail("Please log in.", 401)
+    return None
+
+
+def me() -> str:
+    return cookie["user"]["email"]
+
+
+@app.post("/api/signup")
+def signup():
+    b = request.json or {}
+    try:
+        u = users.signup(b.get("email"), b.get("name"), b.get("password"))
+    except ValueError as e:
+        return fail(str(e))
+    cookie.permanent = True
+    cookie["user"] = u
+    return jsonify(u)
+
+
+@app.post("/api/login")
+def login():
+    b = request.json or {}
+    try:
+        u = users.login(b.get("email"), b.get("password"))
+    except ValueError as e:
+        return fail(str(e), 401)
+    cookie.permanent = True
+    cookie["user"] = u
+    return jsonify(u)
+
+
+@app.post("/api/logout")
+def logout():
+    cookie.clear()
+    return jsonify({"ok": True})
+
+
+@app.get("/api/me")
+def whoami():
+    return jsonify(cookie.get("user") or {})
 
 
 def fail(msg: str, code: int = 400):
@@ -54,6 +96,7 @@ def status():
         "sheets": google_auth.token_path("sheets").exists(),
         "model": drafter.MODEL,
         "recent": store.recent(),
+        "names": users.names(),
     })
 
 
@@ -153,8 +196,9 @@ def draft():
             session["drafts"][-1].setdefault("abandoned", True)
 
     result = drafter.run(drafter.build_case(gmail.thread_text(t, own), c360_text, history))
-    session["drafts"].append({"at": store.now(), "on_message_id": msgs[-1]["id"], **result})
+    session["drafts"].append({"at": store.now(), "by": me(), "on_message_id": msgs[-1]["id"], **result})
     session["last_message_id"] = msgs[-1]["id"]
+    store.event(session, "draft", me(), round=len(session["drafts"]))
     store.save(session)
     return jsonify({**result, "round": len(session["drafts"]), "session": _session_view(session)})
 
@@ -179,25 +223,64 @@ def save():
         store.save(session)
         return fail(str(e), 409)
     session["saves"].append({
-        "at": store.now(), "draft_id": res["draft_id"], "text": text,
+        "at": store.now(), "by": me(), "draft_id": res["draft_id"], "text": text,
         "edited_vs_ai": text != last_ai["email"].strip(), "ai_round": len(session["drafts"]),
         "why": (body.get("why") or "").strip() or None,
     })
+    store.event(session, "save", me())
     store.save(session)
     return jsonify({"ok": True, **res, "gmail_url": f"https://mail.google.com/mail/#all/{thread_id}"})
 
 
+@app.post("/api/mark")
+def mark():
+    """Mark as sent / Hold for later / Reopen. For 'sent', check Gmail first unless confirmed."""
+    body = request.json or {}
+    thread_id, state = body["thread_id"], body.get("state")
+    if state not in ("sent", "held", "open"):
+        return fail("Unknown state.")
+    session = store.load(thread_id)
+    if state == "sent" and not body.get("confirm"):
+        if not gmail.reply_sent(gmail.service(), thread_id):
+            return jsonify({"needs_confirm": True,
+                            "message": "No reply found in Gmail for this thread yet. Mark as sent anyway?"})
+    store.event(session, state, me())
+    store.save(session)
+    return jsonify({"ok": True, "state": state, "session": _session_view(session)})
+
+
+@app.get("/api/held")
+def held():
+    names = users.names()
+    rows = [{"thread_id": s["thread_id"], "subject": s.get("subject", ""), "by": names.get(s.get("state_by"), s.get("state_by")),
+             "at": s.get("state_at")} for s in store.all_sessions() if s.get("state") == "held"]
+    return jsonify({"held": sorted(rows, key=lambda r: r["at"] or "")})
+
+
+@app.get("/api/analytics")
+def stats():
+    days = max(1, min(int(request.args.get("days", 14)), 60))
+    try:
+        inbox = analytics.inbox_counts(gmail.service(), days, INBOX_LABEL)
+        inbox_error = None
+    except Exception as e:  # Gmail trouble should not hide the people numbers
+        traceback.print_exc()
+        inbox, inbox_error = analytics.inbox_counts(None, days, INBOX_LABEL), str(e)
+    return jsonify({"label": INBOX_LABEL, "today": analytics.today().isoformat(), "inbox": inbox,
+                    "inbox_error": inbox_error, "people": analytics.people_by_day(days), "names": users.names()})
+
+
 def _session_view(s: dict) -> dict:
-    return {"drafts": len(s.get("drafts", [])), "saved": bool(s.get("saves")),
+    return {"drafts": len(s.get("drafts", [])), "saved": bool(s.get("saves")), "state": s.get("state", "open"),
             "cost_usd": round(sum(d.get("usage", {}).get("cost_usd", 0) for d in s.get("drafts", [])), 3)}
 
 
 def main():
-    pw = config.setting("PMD_PASSWORD")
-    host = "0.0.0.0" if pw else "127.0.0.1"
+    share = config.setting("PMD_SHARE") in ("1", "true", "yes") or bool(config.setting("PMD_PASSWORD"))
+    host = "0.0.0.0" if share else "127.0.0.1"
     port = int(config.setting("PMD_PORT", "8000"))
-    print(f"Prime Mail Desk on http://localhost:{port}" + (" (office network on, password required)" if pw
-          else " (this Mac only; set PMD_PASSWORD to share on the office Wi-Fi)"))
+    print(f"Prime Mail Desk on http://localhost:{port}" + (" (office network on; everyone logs in)" if share
+          else " (this Mac only; set PMD_SHARE=1 to share on the office Wi-Fi)"))
     app.run(host=host, port=port, threaded=True, debug=False)
 
 

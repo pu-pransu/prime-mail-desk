@@ -190,6 +190,13 @@ def other_unread_from(svc, senders: list[str], exclude_thread: str) -> list[dict
     return sorted(out, key=lambda s: s["first_unread_ts"])
 
 
+def reply_sent(svc, thread_id: str) -> bool:
+    """True if the last real message in the thread is our sent reply."""
+    own = own_address(svc)
+    msgs = real_messages(get_thread(svc, thread_id))
+    return bool(msgs) and is_ours(msgs[-1], own)
+
+
 # ---------- saving ----------
 
 def _draft_body_text(draft) -> str:

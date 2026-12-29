@@ -1,7 +1,7 @@
 """Where the app keeps its private files, and its settings.
 
 Everything private lives in ~/.pmd (override with PMD_HOME), never in the repo:
-    config.env            settings, one KEY=value per line (API key, password, port)
+    config.env            settings, one KEY=value per line (API key, PMD_SHARE, port)
     client_secret.json    the Google OAuth client (Desktop app) downloaded from Google Cloud
     token_gmail.json      Prateek's Gmail sign-in (made by `python -m app.google_auth gmail`)
     token_sheets.json     the Customer 360 reader's sign-in (`python -m app.google_auth sheets`)

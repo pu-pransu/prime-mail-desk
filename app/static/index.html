@@ -57,6 +57,22 @@
   .side.open { transform:none; }
   .side .row { justify-content:space-between; margin-bottom:10px; }
   .side h2 { margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .side.wide { width:min(860px, 96vw); }
+  .overlay { position:fixed; inset:0; background:rgba(247,247,245,.97); display:flex; align-items:center; justify-content:center; z-index:20; }
+  .login { width:min(380px, 92vw); }
+  .login .tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .login .tabs button.on { border-color:var(--accent); color:var(--accent); }
+  .login input { margin-bottom:8px; }
+  .who { font-size:13px; color:var(--muted); margin-left:12px; }
+  .state { font-size:12.5px; padding:3px 8px; border-radius:999px; background:#f3f4f6; color:var(--muted); }
+  .state.held { background:#fff7ed; color:#9a3412; } .state.sent { background:#f0fdf4; color:var(--ok); }
+  table.dash { width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 16px; }
+  table.dash th { text-align:left; color:var(--muted); font-weight:500; padding:5px 6px; }
+  table.dash td { padding:5px 6px; border-top:1px solid var(--line); }
+  table.dash td.n { text-align:right; font-variant-numeric:tabular-nums; } table.dash th.n { text-align:right; }
+  .tiles { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 16px; }
+  .tile { border:1px solid var(--line); border-radius:8px; padding:8px 12px; min-width:150px; }
+  .tile b { font-size:18px; display:block; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -64,7 +80,11 @@
 <header>
   <h1>Prime Mail Desk</h1><span class="tag">test version</span>
   <div class="status" id="status"></div>
-  <button id="recentBtn" style="margin-left:12px">Recent</button>
+  <button id="heldBtn" style="margin-left:12px">On hold</button>
+  <button id="dashBtn" style="margin-left:6px">Dashboard</button>
+  <button id="recentBtn" style="margin-left:6px">Recent</button>
+  <span class="who" id="who"></span>
+  <button id="logoutBtn" style="margin-left:6px">Log out</button>
 </header>
 
 <main>
@@ -89,8 +109,13 @@
     <h2>3 · Draft</h2>
     <div class="row" style="margin-bottom:10px">
       <button class="primary" id="draftBtn">Draft reply</button>
-      <span class="muted" id="draftInfo"></span>
+      <span style="margin-left:auto" class="row">
+        <span class="state" id="stateTag">open</span>
+        <button id="holdBtn" title="Set this thread aside and pick it up later">Hold for later</button>
+        <button id="sentBtn" title="The reply has gone out from Gmail">Mark as sent</button>
+      </span>
     </div>
+    <div class="muted" id="draftInfo" style="margin-bottom:8px"></div>
     <div id="draftMsg"></div>
     <div id="draftArea" class="hidden">
       <details><summary>Internal note (not sent)</summary><div class="note" id="note"></div></details>
@@ -118,6 +143,28 @@
 
 </main>
 
+<aside class="side" id="heldCard" aria-label="On hold">
+  <div class="row"><h2>On hold</h2><button id="heldClose">Close</button></div>
+  <div id="heldList" class="list"></div>
+</aside>
+
+<aside class="side wide" id="dashCard" aria-label="Dashboard">
+  <div class="row"><h2>Dashboard</h2><button id="dashClose">Close</button></div>
+  <div id="dash"></div>
+</aside>
+
+<div class="overlay hidden" id="loginBox">
+  <div class="card login">
+    <h2>Prime Mail Desk</h2>
+    <div class="tabs"><button id="tabLogin" class="on">Log in</button><button id="tabSignup">Sign up</button></div>
+    <input type="text" id="lName" placeholder="Your name" class="hidden" autocomplete="name">
+    <input type="text" id="lEmail" placeholder="you@powerup.money" autocomplete="username">
+    <input type="password" id="lPass" placeholder="Password (8+ characters)" autocomplete="current-password" style="width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px">
+    <div class="row" style="margin-top:6px"><button class="primary" id="lGo">Log in</button></div>
+    <div id="lMsg"></div>
+  </div>
+</div>
+
 <aside class="side" id="recentCard" aria-label="Recent drafts">
   <div class="row"><h2>Recent</h2><button id="recentClose">Close</button></div>
   <table class="recent" id="recent"></table>
@@ -141,6 +188,7 @@ function busy(target, text) { $(target).replaceChildren(el("div", { class: "bann
 async function api(path, body) {
   const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const data = await r.json().catch(() => ({ error: "Server error " + r.status }));
+  if (r.status === 401 && path !== "/api/login") showLogin();
   if (!r.ok) throw Object.assign(new Error(data.error || "Error " + r.status), { status: r.status });
   return data;
 }
@@ -148,13 +196,81 @@ const fmt = (iso) => new Date(iso).toLocaleString("en-IN", { day: "numeric", mon
 
 async function loadStatus() {
   try {
-    const s = await api("/api/status");
+    const s = await api("/api/status"); names = s.names || names;
     const item = (on, label) => el("span", {}, el("span", { class: "dot" + (on ? " on" : "") }), label);
     $("status").replaceChildren(item(s.api_key, "API key"), item(s.gmail, "Gmail"), item(s.sheets, "Customer 360"), el("span", {}, s.model));
     const rows = s.recent.map(r => el("tr", {}, el("td", {}, r.subject || r.thread_id), el("td", {}, r.drafts + " draft" + (r.drafts === 1 ? "" : "s")),
-      el("td", {}, r.saved ? "saved to Gmail" : "not saved"), el("td", {}, "$" + r.cost_usd), el("td", { class: "muted" }, r.updated.replace("T", " "))));
+      el("td", {}, r.state === "sent" ? "sent" : r.state === "held" ? "on hold" : r.saved ? "saved to Gmail" : "not saved"), el("td", { class: "muted" }, nameOf(r.by)), el("td", {}, "$" + r.cost_usd), el("td", { class: "muted" }, r.updated.replace("T", " "))));
     $("recent").replaceChildren(...(rows.length ? rows : [el("tr", {}, el("td", { class: "muted" }, "Nothing yet."))]));
   } catch (e) { $("status").textContent = e.message; }
+}
+
+let me = null, names = {};
+const nameOf = (email) => (email && (names[email] || email.split("@")[0])) || "";
+let signupMode = false;
+function loginMode(on) {
+  signupMode = on;
+  $("tabLogin").classList.toggle("on", !on); $("tabSignup").classList.toggle("on", on);
+  $("lName").classList.toggle("hidden", !on); $("lGo").textContent = on ? "Sign up" : "Log in";
+  $("lPass").setAttribute("autocomplete", on ? "new-password" : "current-password"); banner("lMsg", "", "");
+}
+function showLogin() { $("loginBox").classList.remove("hidden"); }
+async function doLogin() {
+  try {
+    const body = { email: $("lEmail").value, password: $("lPass").value, name: $("lName").value };
+    me = await api(signupMode ? "/api/signup" : "/api/login", body);
+    $("loginBox").classList.add("hidden"); $("lPass").value = ""; afterLogin();
+  } catch (e) { banner("lMsg", "bad", e.message); }
+}
+function afterLogin() { $("who").textContent = me.name; loadStatus(); }
+async function start() {
+  me = await api("/api/me");
+  if (!me.email) return showLogin();
+  afterLogin();
+}
+
+function setState(st) {
+  st = st || "open";
+  $("stateTag").textContent = st === "held" ? "on hold" : st;
+  $("stateTag").className = "state " + st;
+  $("holdBtn").textContent = st === "held" ? "Take off hold" : "Hold for later";
+}
+async function mark(want, confirm) {
+  const t = state.thread; if (!t) return;
+  if (want === "held" && $("stateTag").classList.contains("held")) want = "open";
+  try {
+    const r = await api("/api/mark", { thread_id: t.thread_id, state: want, confirm: !!confirm });
+    if (r.needs_confirm) { if (window.confirm(r.message)) return mark(want, true); return; }
+    setState(r.state); loadStatus();
+    banner("draftMsg", "ok", r.state === "sent" ? "Marked as sent." : r.state === "held" ? "On hold. Find it under On hold, top right." : "Back to open.");
+  } catch (e) { banner("draftMsg", "bad", e.message); }
+}
+async function loadHeld() {
+  const { held } = await api("/api/held");
+  $("heldList").replaceChildren(...(held.length ? held.map(h => el("div", { class: "item", onclick: () => { $("heldCard").classList.remove("open"); $("subject").value = h.subject; openThread(h.thread_id); } },
+    el("div", {}, el("div", {}, h.subject || h.thread_id), el("div", { class: "meta" }, "held by " + (h.by || "?") + " · " + fmt(h.at))))) : [el("div", { class: "muted" }, "Nothing on hold.")]));
+}
+async function loadDash() {
+  busy("dash", "Counting…");
+  try {
+    const d = await api("/api/analytics?days=14"); names = d.names || names;
+    const days = Object.keys(d.inbox).sort().reverse();
+    const today = d.people[d.today] || {};
+    const tiles = Object.entries(today).map(([e, v]) => el("div", { class: "tile" }, el("span", { class: "muted" }, nameOf(e) + " today"), el("b", {}, v.drafted + " drafted · " + v.sent + " sent"), el("span", { class: "muted" }, v.held + " put on hold")));
+    const inboxRows = days.map(day => el("tr", {}, el("td", {}, day), el("td", { class: "n" }, d.inbox[day] === null ? "counted tomorrow" : d.inbox[day] ?? "–")));
+    const peopleRows = [];
+    for (const day of days) for (const [e, v] of Object.entries(d.people[day] || {}))
+      peopleRows.push(el("tr", {}, el("td", {}, day), el("td", {}, nameOf(e)), el("td", { class: "n" }, v.drafted), el("td", { class: "n" }, v.sent), el("td", { class: "n" }, v.held)));
+    $("dash").replaceChildren(
+      el("p", { class: "muted" }, "Today (" + d.today + ")"),
+      el("div", { class: "tiles" }, ...(tiles.length ? tiles : [el("span", { class: "muted" }, "No activity yet today.")])),
+      el("p", { class: "muted" }, "Per person, last 14 days"),
+      el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Day"), el("th", {}, "Person"), el("th", { class: "n" }, "Drafted"), el("th", { class: "n" }, "Sent"), el("th", { class: "n" }, "On hold"))),
+        el("tbody", {}, ...(peopleRows.length ? peopleRows : [el("tr", {}, el("td", { class: "muted" }, "No activity yet."))]))),
+      el("p", { class: "muted" }, "“" + d.label + "” emails that came in (each day is counted the next day, then frozen)"),
+      ...(d.inbox_error ? [el("div", { class: "banner warn" }, "Couldn't reach Gmail: " + d.inbox_error)] : []),
+      el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Day"), el("th", { class: "n" }, "Emails in"))), el("tbody", {}, ...inboxRows)));
+  } catch (e) { banner("dash", "bad", e.message); }
 }
 
 async function find() {
@@ -189,6 +305,7 @@ async function openThread(id, manual) {
       $("others").replaceChildren(el("div", { class: "banner warn" }, "There's another unread mail from this member: “" + o.subject + "” (" + fmt(o.first_unread_at) + "). Do it next? (If it asks the same thing, its reply just says it was answered in this thread, once this one is sent.) ",
         el("button", { onclick: () => { $("subject").value = o.subject; find(); } }, "Do it next")));
     }
+    setState(d.session.state);
     $("draftInfo").textContent = d.session.drafts ? d.session.drafts + " earlier draft(s) for this thread · $" + d.session.cost_usd : "";
   } catch (e) { banner("c360Box", "bad", e.message); }
 }
@@ -274,16 +391,29 @@ async function save() {
   finally { $("saveBtn").disabled = false; }
 }
 
-$("recentBtn").addEventListener("click", () => $("recentCard").classList.toggle("open"));
+const panels = ["recentCard", "heldCard", "dashCard"];
+function openPanel(id) { panels.forEach(p => $(p).classList.toggle("open", p === id && !$(p).classList.contains("open"))); }
+$("recentBtn").addEventListener("click", () => openPanel("recentCard"));
+$("heldBtn").addEventListener("click", () => { openPanel("heldCard"); loadHeld(); });
+$("dashBtn").addEventListener("click", () => { openPanel("dashCard"); loadDash(); });
+$("heldClose").addEventListener("click", () => $("heldCard").classList.remove("open"));
+$("dashClose").addEventListener("click", () => $("dashCard").classList.remove("open"));
+$("holdBtn").addEventListener("click", () => mark("held"));
+$("sentBtn").addEventListener("click", () => mark("sent"));
+$("logoutBtn").addEventListener("click", async () => { await api("/api/logout", {}); showLogin(); });
+$("tabLogin").addEventListener("click", () => loginMode(false));
+$("tabSignup").addEventListener("click", () => loginMode(true));
+$("lGo").addEventListener("click", doLogin);
+$("lPass").addEventListener("keydown", (e) => { if (e.key === "Enter") doLogin(); });
 $("recentClose").addEventListener("click", () => $("recentCard").classList.remove("open"));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("recentCard").classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") panels.forEach(p => $(p).classList.remove("open")); });
 $("findBtn").addEventListener("click", find);
 $("subject").addEventListener("keydown", (e) => { if (e.key === "Enter") find(); });
 $("draftBtn").addEventListener("click", () => draft(false));
 $("redraftBtn").addEventListener("click", () => draft(true));
 $("saveBtn").addEventListener("click", save);
 $("email").addEventListener("input", countWords);
-loadStatus();
+start();
 </script>
 </body>
 </html>

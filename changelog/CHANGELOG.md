@@ -3,6 +3,14 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Logins, sent/hold and dashboard
+
+- app/: sign up with a @powerup.money email + password (hashed in ~/.pmd/users.json), then log in; this replaces the shared password. Every draft, save, sent and hold is logged with who did it.
+- Mark as sent (checks Gmail first, asks to confirm if no reply is found) and Hold for later, with an On hold side list anyone can pick up from.
+- Dashboard: per person per day drafted / sent / on hold; daily count of "Elite Prime Investor" emails, counted the next day and frozen.
+- No knowledge content changed.
+- Approved by: Pransu (asked for logins and analytics, 29 Dec 2026).
+
 ## 2026-12-29 · Source log per paragraph
 
 - SYSTEM.md: after the email, the draft call writes a `## Sources` block: one line per email paragraph with the repo files used, the Customer 360 fields used and why. Feedback that names a paragraph or source is treated as feedback on that source.

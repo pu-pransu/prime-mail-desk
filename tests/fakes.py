@@ -55,7 +55,17 @@ class FakeGmail:
         return _Drafts(self)
 
     def messages(self):
-        raise AssertionError("the app must not touch messages directly (no send, no label change)")
+        return _Messages()
+
+
+class _Messages:
+    """Only listing (for the dashboard count) is allowed: no send, no label change."""
+
+    def list(self, userId, q, maxResults=500, pageToken=None):
+        return _Req(lambda: {"messages": [{"id": "x1"}]})
+
+    def __getattr__(self, name):
+        raise AssertionError(f"the app must not call messages().{name} (no send, no label change)")
 
 
 class _Threads:
