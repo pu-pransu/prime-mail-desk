@@ -89,3 +89,7 @@ About $0.15–0.50 a draft on Opus 5.6. The repo is cached for an hour after eac
 ## Private files (never in Git)
 
 `~/.pmd/` holds the API key, Google tokens and the session logs (customer emails and C360 rows). Delete a session file to forget it.
+
+## Who is copied on drafts
+
+Every draft the tool saves copies Arush Kapoor (Pransu's rule, 29 Dec 2026), on top of the people already on the member's email. To change this, set `PMD_ALWAYS_CC` in `~/.pmd/config.env` to a comma list of addresses, or leave it empty for nobody.
