@@ -3,6 +3,20 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Round 1 answers (10 blind drafts vs sent replies)
+
+- KB11: short-term goal money: Prime is for long-term wealth creation; keep it separate in top-ranked debt or arbitrage funds from the app; no colleague handoff.
+- KB16: reason for staggering switches over 3 to 5 months = market timing and volatility (not tax or exit load).
+- app-guide: offer Replace a Fund only when the member insists after the explanation, or the first email firmly says they want to change.
+- KB25: mention concentration only when the plan data carries the (NEAR_)CONCENTRATION_RISK tag; quote the fund's actual share, not the cap table.
+- KB03: only UTI Arbitrage (gold) and Baroda BNP Paribas Arbitrage (global SIP) are parking; other arbitrage funds are just arbitrage and not recommended in the plan.
+- voice: "Welcome to Prime!" only when the member stresses being new and compliments Prime.
+- skills/05: checks for the 48-hour line after any Reset Strategy, and for "my plan looks Balanced" emails.
+- Arush close unchanged (Pransu: worried or confused members should get it; the sent replies that left it out were the miss).
+- evals: E24, E25.
+- Evidence: round 1, 29 Dec 2026 (anonymised here; side-by-side kept outside Git).
+- Approved by: Pransu (item-by-item answers, 29 Dec 2026).
+
 ## 2026-12-29 · Prateek's phrasing, Replace a Fund, Family Portfolio
 
 - voice/voice-and-format.md: several questions open with "Let me take your questions one by one" + bold numbered headings; "I understand your concern about…" opener; "Yes, …"/"No, …" for yes/no questions; first-person advice with the why ("I would recommend… / I would not suggest… Let me explain why"); handoffs as "I am looping in @Full Name from our team…"; both closing lines are fine.

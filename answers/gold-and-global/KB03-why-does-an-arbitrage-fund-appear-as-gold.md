@@ -11,6 +11,8 @@ updated: 2026-12-23
 
 When eligible subscriptions are closed or a verified minimum has not yet been reached, explain what the earmarked arbitrage position is for and what happens when deployment becomes possible. The investor remains in the arbitrage fund until the actual move. Verify the current fund/vehicle, minimum and restrictions. Do not present working SIPs as stopped, an unexecuted transfer as complete or an alternative fund as approved.
 
+**Which funds are parking (owner decision, Pransu, 29 Dec 2026).** Only two arbitrage funds act as parking in the plan: UTI Arbitrage for gold, and Baroda BNP Paribas Arbitrage for the global SIP (moved to Parag Parikh IFSC Nasdaq 100 once enough has built up). Any other arbitrage fund is simply an arbitrage fund, not parking, and the plan does not recommend other arbitrage funds. When a member reads these two as debt and thinks their plan became Balanced, explain that they are parking for gold or global, not a debt allocation.
+
 The label describes the intended future use of money. The arbitrage fund itself does not provide gold or international equity exposure. Separate actual exposure from earmarked parking in percentages. Explain the specific availability or transaction constraint only after current verification. Always state that we will alert the member when the parked money can be transferred into its intended gold or global investment. This alert commitment was explicitly confirmed by the reviewer on 17 November 2026. It is a future alert, not an automatic switch, a fixed deployment date or a claim that an alert has already been sent. Evidence: C0001, C0003, C0022; reviewer instructions.
 
 ### Why retain UTI Arbitrage instead of another arbitrage fund?
