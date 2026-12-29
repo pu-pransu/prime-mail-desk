@@ -51,6 +51,14 @@ Open http://localhost:8000.
 
 Everyone, you included, signs up on the page with their @powerup.money email, their name and a password (8+ characters), then logs in. Passwords are stored scrambled in `~/.pmd/users.json`. The email isn't verified yet; that comes with Google sign-in on AWS. To remove someone, delete their line from that file. A forgotten password: delete their line and they sign up again.
 
+## Admins
+
+Admins see everyone's numbers on the Dashboard, plus an Admin view: who signed up, everyone's On hold threads and an activity log (who drafted, saved, held or marked sent which email, and when). Everyone else sees only their own numbers, On hold and Recent. List admins in `~/.pmd/config.env`:
+```
+PMD_ADMINS=first@powerup.money,second@powerup.money
+```
+Restart the server after changing it. An admin listed before they sign up becomes admin as soon as they do.
+
 ## Letting colleagues use it
 
 Add this line to `~/.pmd/config.env`:

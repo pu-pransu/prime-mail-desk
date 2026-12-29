@@ -81,3 +81,9 @@ def login(email: str, password: str) -> dict:
 
 def names() -> dict:
     return {e: u["name"] for e, u in _load().items()}
+
+
+def is_admin(email: str) -> bool:
+    """Admins are listed in ~/.pmd/config.env as PMD_ADMINS=a@powerup.money,b@powerup.money"""
+    admins = {a.strip().lower() for a in (config.setting("PMD_ADMINS") or "").split(",") if a.strip()}
+    return (email or "").lower() in admins

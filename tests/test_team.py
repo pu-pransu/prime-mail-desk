@@ -114,5 +114,39 @@ class Server(unittest.TestCase):
         self.assertEqual(self.c.post("/api/login", json={"email": "riya@powerup.money", "password": "x"}).status_code, 401)
 
 
+class Admin(unittest.TestCase):
+    def setUp(self):
+        fresh_home()
+        from app import server
+        server.app.secret_key = b"test"
+        self.c = server.app.test_client()
+        os.environ["PMD_ADMINS"] = "boss@powerup.money"
+        self.g = FakeGmail()
+
+    def tearDown(self):
+        os.environ.pop("PMD_ADMINS", None)
+
+    def test_admin_sees_all_others_see_own(self):
+        with mock.patch("app.gmail.service", return_value=self.g):
+            self.c.post("/api/signup", json={"email": "riya@powerup.money", "name": "Riya", "password": "longpassword"})
+            self.c.post("/api/mark", json={"thread_id": "T2", "state": "held"})
+            self.assertEqual(self.c.get("/api/admin").status_code, 403)
+            self.assertFalse(self.c.get("/api/me").get_json()["admin"])
+            self.c.post("/api/logout")
+            self.c.post("/api/signup", json={"email": "boss@powerup.money", "name": "Boss", "password": "longpassword"})
+            self.assertTrue(self.c.get("/api/me").get_json()["admin"])
+            a = self.c.get("/api/admin").get_json()
+            self.assertEqual([h["by"] for h in a["held"]], ["riya@powerup.money"])
+            self.assertEqual(a["activity"][0]["type"], "held")
+            st = self.c.get("/api/analytics?days=1").get_json()
+            self.assertIn("riya@powerup.money", st["people"][st["today"]])
+            self.assertEqual(len(self.c.get("/api/status").get_json()["recent"]), 1)
+            self.c.post("/api/logout")
+            self.c.post("/api/signup", json={"email": "amit@powerup.money", "name": "Amit", "password": "longpassword"})
+            st = self.c.get("/api/analytics?days=1").get_json()
+            self.assertNotIn("riya@powerup.money", st["people"].get(st["today"], {}))
+            self.assertEqual(self.c.get("/api/status").get_json()["recent"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
