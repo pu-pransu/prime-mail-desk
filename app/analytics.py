@@ -82,3 +82,14 @@ def count_label_messages(svc, label: str, day: dt.date) -> int:
         token = res.get("nextPageToken")
         if not token:
             return n
+
+
+def activity(limit: int = 200) -> list[dict]:
+    """Everyone's actions, newest first: who, what, which thread, when (admin view)."""
+    rows = []
+    for s in store.all_sessions():
+        for e in s.get("events", []):
+            rows.append({"at": e["at"], "by": e.get("by"), "type": e["type"], "thread_id": s["thread_id"],
+                         "subject": s.get("subject", ""), "round": e.get("round")})
+    rows.sort(key=lambda r: r["at"], reverse=True)
+    return rows[:limit]

@@ -222,7 +222,7 @@ async function doLogin() {
     $("loginBox").classList.add("hidden"); $("lPass").value = ""; afterLogin();
   } catch (e) { banner("lMsg", "bad", e.message); }
 }
-function afterLogin() { $("who").textContent = me.name; loadStatus(); }
+function afterLogin() { $("who").textContent = me.name + (me.admin ? " · admin" : ""); loadStatus(); }
 async function start() {
   me = await api("/api/me");
   if (!me.email) return showLogin();
@@ -264,13 +264,31 @@ async function loadDash() {
     $("dash").replaceChildren(
       el("p", { class: "muted" }, "Today (" + d.today + ")"),
       el("div", { class: "tiles" }, ...(tiles.length ? tiles : [el("span", { class: "muted" }, "No activity yet today.")])),
-      el("p", { class: "muted" }, "Per person, last 14 days"),
+      el("p", { class: "muted" }, d.admin ? "Per person, last 14 days" : "Your numbers, last 14 days"),
       el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Day"), el("th", {}, "Person"), el("th", { class: "n" }, "Drafted"), el("th", { class: "n" }, "Sent"), el("th", { class: "n" }, "On hold"))),
         el("tbody", {}, ...(peopleRows.length ? peopleRows : [el("tr", {}, el("td", { class: "muted" }, "No activity yet."))]))),
       el("p", { class: "muted" }, "“" + d.label + "” emails that came in (each day is counted the next day, then frozen)"),
       ...(d.inbox_error ? [el("div", { class: "banner warn" }, "Couldn't reach Gmail: " + d.inbox_error)] : []),
       el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Day"), el("th", { class: "n" }, "Emails in"))), el("tbody", {}, ...inboxRows)));
+    if (d.admin) await loadAdmin();
   } catch (e) { banner("dash", "bad", e.message); }
+}
+const ACTION = { draft: "drafted", save: "saved to Gmail", sent: "marked sent", held: "put on hold", open: "took off hold" };
+function openFromDash(id, subject) { $("dashCard").classList.remove("open"); $("subject").value = subject; openThread(id); }
+async function loadAdmin() {
+  const a = await api("/api/admin"); names = a.names || names;
+  const link = (r) => el("a", { href: "#", onclick: (ev) => { ev.preventDefault(); openFromDash(r.thread_id, r.subject); } }, r.subject || r.thread_id);
+  const heldRows = a.held.map(h => el("tr", {}, el("td", {}, nameOf(h.by)), el("td", {}, link(h)), el("td", { class: "muted" }, fmt(h.at))));
+  const actRows = a.activity.map(r => el("tr", {}, el("td", { class: "muted" }, fmt(r.at)), el("td", {}, nameOf(r.by)),
+    el("td", {}, (ACTION[r.type] || r.type) + (r.type === "draft" && r.round > 1 ? " (round " + r.round + ")" : "")), el("td", {}, link(r))));
+  const empty = (n) => [el("tr", {}, el("td", { class: "muted", colspan: n }, "Nothing yet."))];
+  $("dash").append(
+    el("h2", { style: "margin-top:20px" }, "Admin view"),
+    el("p", { class: "muted" }, "People signed up: " + (a.users.map(u => u.name).join(", ") || "none")),
+    el("p", { class: "muted" }, "Everyone's On hold"),
+    el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "Person"), el("th", {}, "Email"), el("th", {}, "Since"))), el("tbody", {}, ...(heldRows.length ? heldRows : empty(3)))),
+    el("p", { class: "muted" }, "Activity log (latest 200)"),
+    el("table", { class: "dash" }, el("thead", {}, el("tr", {}, el("th", {}, "When"), el("th", {}, "Person"), el("th", {}, "Did"), el("th", {}, "Email"))), el("tbody", {}, ...(actRows.length ? actRows : empty(4)))));
 }
 
 async function find() {

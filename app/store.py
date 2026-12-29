@@ -41,6 +41,10 @@ def event(session: dict, kind: str, by: str, **extra) -> None:
         session["state_by"], session["state_at"] = by, session["events"][-1]["at"]
 
 
+def touched_by(session: dict, email: str) -> bool:
+    return any(x.get("by") == email for x in session.get("drafts", []) + session.get("events", []))
+
+
 def all_sessions() -> list[dict]:
     if not config.SESSIONS.exists():
         return []
@@ -57,12 +61,16 @@ def save(session: dict) -> None:
         p.chmod(0o600)
 
 
-def recent(limit: int = 30) -> list[dict]:
+def recent(limit: int = 30, by: str | None = None) -> list[dict]:
     if not config.SESSIONS.exists():
         return []
     out = []
-    for p in sorted(config.SESSIONS.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:limit]:
+    for p in sorted(config.SESSIONS.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if len(out) >= limit:
+            break
         s = json.loads(p.read_text(encoding="utf-8"))
+        if by and not touched_by(s, by):
+            continue
         out.append({"thread_id": s["thread_id"], "subject": s.get("subject", ""),
                     "drafts": len(s.get("drafts", [])), "saved": bool(s.get("saves")),
                     "state": s.get("state", "open"), "by": s.get("state_by") or

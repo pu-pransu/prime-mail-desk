@@ -46,7 +46,7 @@ def signup():
         return fail(str(e))
     cookie.permanent = True
     cookie["user"] = u
-    return jsonify(u)
+    return jsonify({**u, "admin": users.is_admin(u["email"])})
 
 
 @app.post("/api/login")
@@ -58,7 +58,7 @@ def login():
         return fail(str(e), 401)
     cookie.permanent = True
     cookie["user"] = u
-    return jsonify(u)
+    return jsonify({**u, "admin": users.is_admin(u["email"])})
 
 
 @app.post("/api/logout")
@@ -69,7 +69,12 @@ def logout():
 
 @app.get("/api/me")
 def whoami():
-    return jsonify(cookie.get("user") or {})
+    u = cookie.get("user")
+    return jsonify({**u, "admin": users.is_admin(u["email"])} if u else {})
+
+
+def admin() -> bool:
+    return users.is_admin(me())
 
 
 def fail(msg: str, code: int = 400):
@@ -95,7 +100,7 @@ def status():
         "gmail": google_auth.token_path("gmail").exists(),
         "sheets": google_auth.token_path("sheets").exists(),
         "model": drafter.MODEL,
-        "recent": store.recent(),
+        "recent": store.recent(by=None if admin() else me()),
         "names": users.names(),
     })
 
@@ -267,8 +272,22 @@ def stats():
     except Exception as e:  # Gmail trouble should not hide the people numbers
         traceback.print_exc()
         inbox, inbox_error = analytics.inbox_counts(None, days, INBOX_LABEL), str(e)
+    people = analytics.people_by_day(days)
+    if not admin():  # others see only their own numbers
+        people = {d: {e: v for e, v in p.items() if e == me()} for d, p in people.items()}
     return jsonify({"label": INBOX_LABEL, "today": analytics.today().isoformat(), "inbox": inbox,
-                    "inbox_error": inbox_error, "people": analytics.people_by_day(days), "names": users.names()})
+                    "inbox_error": inbox_error, "people": people, "names": users.names(), "admin": admin()})
+
+
+@app.get("/api/admin")
+def admin_view():
+    if not admin():
+        return fail("Admins only.", 403)
+    names = users.names()
+    held = [{"thread_id": s["thread_id"], "subject": s.get("subject", ""), "by": s.get("state_by"), "at": s.get("state_at")}
+            for s in store.all_sessions() if s.get("state") == "held"]
+    return jsonify({"activity": analytics.activity(), "held": sorted(held, key=lambda r: r["at"] or ""),
+                    "users": [{"email": e, "name": n} for e, n in sorted(names.items())], "names": names})
 
 
 def _session_view(s: dict) -> dict:

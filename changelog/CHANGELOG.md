@@ -3,6 +3,12 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Admin view
+
+- app/: admins (PMD_ADMINS in ~/.pmd/config.env) see everyone's dashboard numbers, everyone's On hold and an activity log. Others see only their own numbers, On hold and Recent.
+- No knowledge content changed.
+- Approved by: Pransu (asked for an admin view for two people, 29 Dec 2026).
+
 ## 2026-12-29 · Logins, sent/hold and dashboard
 
 - app/: sign up with a @powerup.money email + password (hashed in ~/.pmd/users.json), then log in; this replaces the shared password. Every draft, save, sent and hold is logged with who did it.
