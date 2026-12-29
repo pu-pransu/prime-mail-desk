@@ -47,13 +47,23 @@ python -m app.server
 ```
 Open http://localhost:8000.
 
+## Logins
+
+Everyone, you included, signs up on the page with their @powerup.money email, their name and a password (8+ characters), then logs in. Passwords are stored scrambled in `~/.pmd/users.json`. The email isn't verified yet; that comes with Google sign-in on AWS. To remove someone, delete their line from that file. A forgotten password: delete their line and they sign up again.
+
 ## Letting colleagues use it
 
-Add a password to `~/.pmd/config.env`:
+Add this line to `~/.pmd/config.env`:
 ```
-PMD_PASSWORD=choose-something
+PMD_SHARE=1
 ```
-Restart the server. Colleagues on the same Wi-Fi open `http://<your-mac-name>.local:8000` (System Settings > General > Sharing shows the name) and enter the password (any username). It works only while your Mac is awake and the server is running. If it doesn't open for them, the office network may block laptop-to-laptop traffic; tell Claude and we'll pick another way.
+Restart the server. Colleagues on the same Wi-Fi open `http://<your-mac-name>.local:8000` (System Settings > General > Sharing shows the name) and sign up. It works only while your Mac is awake and the server is running. If it doesn't open for them, the office network may block laptop-to-laptop traffic; tell Claude and we'll pick another way. (An old `PMD_PASSWORD` line also turns sharing on; it's no longer asked for.)
+
+## Sent, hold and the dashboard
+
+- **Mark as sent**: press it after the reply goes out from Gmail. If Gmail shows no reply in the thread yet, the page asks you to confirm.
+- **Hold for later**: sets the thread aside. It shows under **On hold** (top right) for everyone; click it to pick it up. Press **Take off hold** to put it back to open.
+- **Dashboard**: per person per day, how many emails they drafted, marked sent and put on hold; and how many "Elite Prime Investor" emails came in each day. A day is counted from Gmail the day after (so late tagging is included) and then kept as is. Our own sent replies are not counted. Change the label with `PMD_INBOX_LABEL=` in config.env.
 
 ## Safety built in (docs/server-requirements.md)
 
