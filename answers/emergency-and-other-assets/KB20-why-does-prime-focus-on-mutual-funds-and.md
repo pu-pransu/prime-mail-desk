@@ -33,6 +33,10 @@ For broader scope questions, draw selectively from these points:
 
 **If the member raises substantial fixed-income savings outside mutual funds.** Those savings may give the member more room to take equity risk. Prime does not assess those external balances when it builds the Allocation Plan. Keep the acknowledgement conditional. Do not infer the member’s risk capacity or prescribe a different equity allocation. For fresh money, point to Lump Sum Advisor. Omit this discussion when outside savings are unrelated. Source: Amee’s 30 November edit.
 
+## Money outside mutual funds (owner decision, Pransu, 29 Dec 2026)
+
+When a member says money outside mutual funds should change their plan (for example "my debt is covered by EPFO", PPF, FDs, property), explain that we don't track money outside mutual funds, so the plan can't count it directly. If it changes how much risk they can take or what they want in the plan (for example no emergency or debt fund), they should tell us through the questionnaire: use Reset Strategy, update their answers and preferences, and the advisory team will prepare a new plan within the next 48 hours.
+
 ## Checks
 
 None recorded yet. The learning step adds a check question here when a reviewer correction touches this answer.

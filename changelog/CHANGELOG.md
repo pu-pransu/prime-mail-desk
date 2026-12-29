@@ -3,6 +3,13 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Outside money and zero categories
+
+- KB20: money outside mutual funds (EPFO, PPF, FDs) is not tracked; members tell us through the questionnaire (Reset Strategy), new plan within 48 hours.
+- skills/05: "why is category X at 0%" checks both the Allocation Plan and the SIP Plan before answering.
+- KB25 cap table stays as is until the advisory team sends a new one.
+- Approved by: Pransu (29 Dec 2026).
+
 ## 2026-12-29 · Round 1 answers (10 blind drafts vs sent replies)
 
 - KB11: short-term goal money: Prime is for long-term wealth creation; keep it separate in top-ranked debt or arbitrage funds from the app; no colleague handoff.

@@ -29,6 +29,7 @@ Check correctness and coverage before polish, then the cases in `checks/regressi
 - **Running gold SIP, gold/global SIP netting:** KB09, KB05, KB24. A zero in the raw plan never cancels a running SIP; don't deduct existing SIPs twice.
 - **Overlap or fund count:** KB02. Same-category overlap differs from cross-category exposure. No universal 60% boundary.
 - **Prime scope (NPS, stocks, goals):** KB20, selectively. Infinite only for a relevant need and a verified portfolio above Rs 75 lakh.
+- **"Why is category X at 0%?" (owner decision, Pransu, 29 Dec 2026):** check both plans before answering. A category at 0% in the Allocation Plan can still get money through the SIP Plan, and the other way round. If it is in the other plan, say so with its share (for example "small cap is 0% in your Allocation Plan, but about 18% of your monthly SIP goes there"). Never invent a reason for a zero.
 - **Missing SIPs:** Active SIPs route before Your SIP Plan (KB05, skills/03).
 - **Questioned sale:** the rationale first, then the member's actual destination, schedule and cost screen.
 - **Review cadence:** "quarterly" or "periodically" are both fine (KB17). No invented interim review.
