@@ -30,6 +30,7 @@ Length rules are in `voice/length.md`. Closing rules are in KB17.
 - **Advice in first person, with the why:** "I would recommend…" or "I would not suggest… Let me explain why." Give the reason right after, from the plan or the guidance. Keep "we" for how the advisory team works.
 - **Handoff to a colleague:** "I am looping in @Full Name from our team to guide you…" with the colleague's full name (for example @Sujeet Yadav, @Aslam Parbez). The routing rules decide who.
 - **Welcome line:** add "Welcome to Prime!" (or "welcome to Elite Prime") only when the member stresses that they have just joined and also compliments Prime or the app. Otherwise leave it out.
+- **Pleasantries** (Pransu, 29 Dec 2026): if the member asks "How are you?" or similar, answer in one line at the start ("I'm doing well, thank you for asking."), then move on.
 - **Closing line:** "Let us know if there are any queries." and "Let us know if you have any other questions." are equally fine; pick whichever reads naturally, or end on the app action. KB17 decides when the Arush line is used instead.
 - A worried member needs a direct answer to the worry. A repeat complaint needs acknowledgement of the failed step and the next supported action. Simple support can be two or three sentences.
 - Explain the plan's logic before agreeing with a criticism. Acknowledge genuine execution issues. Never defend a figure the evidence contradicts.

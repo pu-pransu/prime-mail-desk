@@ -121,11 +121,26 @@ class GmailFlow(unittest.TestCase):
         self.assertEqual(d["Subject"], "Re: Plan query 9876543210")
         self.assertIn("asha@example.com", d["To"])
         self.assertEqual(d["In-Reply-To"], "<m1@mail.example>")
+        self.assertIn("arush.kapoor@powerup.money", d["Cc"])  # Arush is copied on every reply
         r2 = gmail.save_draft(self.g, "T1", "m1", "Hi Asha,\n\nSecond.\n\nBest,\nPrateek", r1["draft_id"],
                               "Hi Asha,\n\nFirst.\n\nBest,\nPrateek")
         self.assertEqual(r1["draft_id"], r2["draft_id"])
         self.assertEqual(len(self.g.drafts_db), 1)
         self.assertEqual(self.g.threads_db["T1"][0]["labelIds"], ["INBOX", "UNREAD"])  # still unread
+
+    def test_always_cc_no_duplicate_and_override(self):
+        import os
+        from tests.fakes import msg
+        self.g.threads_db["T1"][0] = msg("m1", "Asha Member <asha@example.com>", self.g.OWN, "Plan query",
+                                         "Hi", 1766400000000, ["INBOX", "UNREAD"], cc="Arush <Arush.Kapoor@powerup.money>")
+        r = gmail.save_draft(self.g, "T1", "m1", "Hi Asha,\n\nOk.\n\nBest,\nPrateek", None, None)
+        cc = self.g.drafts_db[r["draft_id"]]["message"]["raw_headers"]["Cc"]
+        self.assertEqual(cc.lower().count("arush.kapoor@powerup.money"), 1)
+        os.environ["PMD_ALWAYS_CC"] = ""
+        try:
+            self.assertEqual(gmail.always_cc(), [])
+        finally:
+            del os.environ["PMD_ALWAYS_CC"]
 
     def test_blocks_human_edit(self):
         r1 = gmail.save_draft(self.g, "T1", "m1", "Hi Asha,\n\nFirst.\n\nBest,\nPrateek", None, None)

@@ -18,7 +18,15 @@ from email.mime.text import MIMEText
 
 from googleapiclient.discovery import build
 
-from . import google_auth
+from . import config, google_auth
+
+# Always copied on every reply (owner decision, Pransu, 29 Dec 2026). Override with PMD_ALWAYS_CC (comma list; empty = none).
+DEFAULT_ALWAYS_CC = "Arush Kapoor <arush.kapoor@powerup.money>"
+
+
+def always_cc() -> list:
+    raw = config.setting("PMD_ALWAYS_CC", DEFAULT_ALWAYS_CC)
+    return [a for a in email.utils.getaddresses([raw]) if a[1]]
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 STAFF_DOMAIN = "@powerup.money"
@@ -216,7 +224,7 @@ def build_reply(last_msg, own: str, body: str, thread_id: str) -> dict:
     cc_addrs = [a for a in email.utils.getaddresses([h.get("to", ""), h.get("cc", "")]) if a[1]]
     taken = {own} | {a[1].lower() for a in to_addrs}
     cc_final = []
-    for a in cc_addrs:
+    for a in cc_addrs + always_cc():
         if a[1].lower() not in taken:
             taken.add(a[1].lower())
             cc_final.append(a)

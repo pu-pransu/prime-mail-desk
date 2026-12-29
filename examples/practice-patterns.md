@@ -30,7 +30,7 @@ These short examples use fictional situations. They demonstrate how to apply pub
 >
 > Your fixed deposits may give you more room to take equity risk. Prime builds your Allocation Plan from your mutual fund portfolio, so those outside balances have not been assessed in the plan.
 >
-> For the fresh money, please open **Lump Sum Advisor** and enter the total you can comfortably invest for the long term. It will show how much to put in each fund and whether to invest at once or in instalments. If your preferred fund is included, follow the amount shown for it. If the money is directed elsewhere, that is where the plan calls for more exposure.
+> For the fresh money, please open **Lump Sum Invest** and enter the total you can comfortably invest for the long term. It will show how much to put in each fund and whether to invest at once or in instalments. If your preferred fund is included, follow the amount shown for it. If the money is directed elsewhere, that is where the plan calls for more exposure.
 >
 > Please feel free to reply here if you have a question about a particular recommendation.
 >
