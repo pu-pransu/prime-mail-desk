@@ -13,7 +13,7 @@ import traceback
 
 from flask import Flask, jsonify, request, send_from_directory, session as cookie
 
-from . import analytics, c360, config, drafter, gmail, store, users
+from . import analytics, c360, config, drafter, gmail, learn, store, users
 
 config.load_env()
 app = Flask(__name__, static_folder="static")
@@ -288,6 +288,62 @@ def admin_view():
             for s in store.all_sessions() if s.get("state") == "held"]
     return jsonify({"activity": analytics.activity(), "held": sorted(held, key=lambda r: r["at"] or ""),
                     "users": [{"email": e, "name": n} for e, n in sorted(names.items())], "names": names})
+
+
+# ---------- learning loop (admins only) ----------
+
+@app.get("/api/learn")
+def learn_view():
+    if not admin():
+        return fail("Admins only.", 403)
+    return jsonify(learn.view())
+
+
+@app.post("/api/learn/run")
+def learn_run():
+    if not admin():
+        return fail("Admins only.", 403)
+    try:
+        svc = gmail.service()
+    except Exception:  # without Gmail it still learns from what the tool saw
+        svc = None
+    summary = learn.run(me(), svc)
+    return jsonify({"summary": summary, **learn.view()})
+
+
+@app.post("/api/learn/decide")
+def learn_decide():
+    if not admin():
+        return fail("Admins only.", 403)
+    b = request.json or {}
+    try:
+        learn.decide(b.get("id", ""), b.get("status", ""), me(), b.get("text"))
+    except ValueError as e:
+        return fail(str(e))
+    return jsonify(learn.view())
+
+
+@app.post("/api/learn/answer")
+def learn_answer():
+    if not admin():
+        return fail("Admins only.", 403)
+    b = request.json or {}
+    try:
+        learn.answer(b.get("id", ""), b.get("answer"), me())
+    except ValueError as e:
+        return fail(str(e))
+    return jsonify(learn.view())
+
+
+@app.post("/api/learn/save")
+def learn_save():
+    if not admin():
+        return fail("Admins only.", 403)
+    try:
+        res = learn.save(users.names().get(me(), me()))
+    except (ValueError, RuntimeError) as e:
+        return fail(str(e))
+    return jsonify({"result": res, **learn.view()})
 
 
 def _session_view(s: dict) -> dict:

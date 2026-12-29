@@ -86,9 +86,20 @@ Restart the server. Colleagues on the same Wi-Fi open `http://<your-mac-name>.lo
 
 About $0.15–0.50 a draft on Opus 5.6. The repo is cached for an hour after each draft, so drafts in a working session are the cheaper end. The page shows the cost of every draft.
 
+## Learnings (admins only)
+
+The **Learnings** button (top right, admins only) is how the repo learns from the team's work.
+
+1. Press **Find learnings**. It reads every email worked on since the last run and keeps the ones where something changed: a correction typed in the tool, a comment on a source, an edit before saving to Gmail, or a sent reply in Gmail that differs from our last draft.
+2. One API call (about $1–3) reads those changes against the whole repo, following skills/06-learn-from-feedback.md. It proposes rules (file, exact wording, the emails it came from, any clash with an existing rule). One-off fixes are listed but not turned into rules. When it can't tell why something changed, it asks you "why?"; your answer is used in the next run, or press Skip.
+3. For each proposal pick **Add to repo**, **This email only** or **Skip**. You can edit the wording first. A warning shows if the text looks like customer data.
+4. **Save approved to a branch** writes the approved rules on a new `learn/<date-time>` branch with a changelog line, in a separate folder (`~/.pmd/learn-worktree`), so the running app is not touched. It pushes the branch and shows the GitHub link to open the pull request. Merge it there as usual; the tool picks it up after `git pull` and a restart. If the push fails (for example, no GitHub sign-in on the Mac), the panel shows the one command to run in Terminal.
+
+It is a button, not a timer, because the Mac may be asleep. Run it once or twice a week.
+
 ## Private files (never in Git)
 
-`~/.pmd/` holds the API key, Google tokens and the session logs (customer emails and C360 rows). Delete a session file to forget it.
+`~/.pmd/` holds the API key, Google tokens and the session logs (customer emails and C360 rows). Delete a session file to forget it. `learnings.json` keeps the proposals, decisions and answers to "why?" questions; `learn-worktree/` is the folder used to save learnings to a branch.
 
 ## Who is copied on drafts
 
