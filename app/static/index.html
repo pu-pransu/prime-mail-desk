@@ -45,6 +45,12 @@
   .words { font-size:12.5px; color:var(--muted); }
   details summary { cursor:pointer; color:var(--muted); font-size:13px; }
   table.recent { width:100%; border-collapse:collapse; font-size:13px; }
+  table.sources { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  table.sources th { text-align:left; color:var(--muted); font-weight:500; padding:4px 6px; }
+  table.sources td { padding:6px; border-top:1px solid var(--line); vertical-align:top; }
+  table.sources td.p { font-weight:600; white-space:nowrap; }
+  table.sources code { font-size:11.5px; background:#f3f4f6; padding:1px 4px; border-radius:4px; display:inline-block; margin:1px 0; }
+  table.sources input { font:inherit; font-size:12.5px; width:100%; padding:5px 7px; border:1px solid var(--line); border-radius:6px; }
   table.recent td { padding:5px 6px; border-top:1px solid var(--line); }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 </style>
@@ -85,6 +91,10 @@
       <p class="muted" style="margin:10px 0 4px">Email (you can edit it here)</p>
       <textarea id="email"></textarea>
       <div class="words" id="words"></div>
+
+      <details open id="sourcesBox" style="margin-top:12px"><summary>Where each paragraph came from (comment on any row to correct that source)</summary>
+        <table class="sources"><thead><tr><th>Para</th><th>Repo files</th><th>Plan data</th><th>Why</th><th style="width:28%">Your comment</th></tr></thead><tbody id="sources"></tbody></table>
+      </details>
 
       <p class="muted" style="margin:14px 0 4px">Corrections for Claude (it redrafts the whole reply)</p>
       <textarea id="feedback" placeholder="e.g. Shorter. Don't mention gold. Say the plan updates within 48 hours."></textarea>
@@ -202,9 +212,27 @@ function showDraft(d) {
   $("email").value = d.email || d.raw;
   state.aiEmail = $("email").value;
   $("feedback").value = ""; $("why").value = ""; banner("saveMsg", "", "");
+  renderSources(d.sources || []);
   countWords();
   const u = d.usage;
   $("draftInfo").textContent = "Round " + d.round + " · about $" + u.cost_usd + " (" + u.cache_read.toLocaleString() + " cached, " + (u.input + u.cache_write).toLocaleString() + " new input, " + u.output.toLocaleString() + " output tokens) · this thread so far $" + d.session.cost_usd;
+}
+function shortName(f) {
+  const base = f.split("/").pop().replace(/\.md$/, "");
+  const id = base.match(/^(KB\d+|EX\d+|\d\d)-/);
+  return id ? (id[1].length === 2 ? "skill " + id[1] : id[1]) : base;
+}
+function renderSources(rows) {
+  $("sourcesBox").classList.toggle("hidden", !rows.length);
+  $("sources").replaceChildren(...rows.map(r => el("tr", {},
+    el("td", { class: "p" }, r.p),
+    el("td", {}, ...(r.files.length ? r.files.map(f => el("div", {}, el("code", { title: f }, shortName(f)))) : [el("span", { class: "muted" }, "none")])),
+    el("td", {}, r.data || "none"),
+    el("td", {}, r.why || ""),
+    el("td", {}, el("input", { type: "text", "data-p": r.p, placeholder: "e.g. wrong, the feature exists" })))));
+}
+function sourceFeedback() {
+  return [...document.querySelectorAll("#sources input")].map(i => ({ p: i.dataset.p, comment: i.value.trim() })).filter(x => x.comment);
 }
 function countWords() {
   const body = $("email").value.replace(/^Hi[^\n]*\n/, "").replace(/\n\s*Best,[\s\S]*$/, "");
@@ -215,12 +243,13 @@ function countWords() {
 async function draft(withFeedback) {
   if (!state.thread) return;
   const feedback = withFeedback ? $("feedback").value.trim() : "";
-  if (withFeedback && !feedback) return banner("draftMsg", "warn", "Write the corrections first.");
+  const source_feedback = withFeedback ? sourceFeedback() : [];
+  if (withFeedback && !feedback && !source_feedback.length) return banner("draftMsg", "warn", "Write the corrections first (in the box or on a source row).");
   if (!state.match && state.thread.c360.matches.length > 1) return banner("draftMsg", "warn", "Pick the member's account first.");
   $("draftBtn").disabled = $("redraftBtn").disabled = true;
   busy("draftMsg", withFeedback ? "Redrafting with your corrections… (about 1–2 minutes)" : "Drafting… reading the whole knowledge base (about 1–2 minutes)");
   try {
-    const d = await api("/api/draft", { thread_id: state.thread.thread_id, match: state.match, feedback, current_email: $("email").value });
+    const d = await api("/api/draft", { thread_id: state.thread.thread_id, match: state.match, feedback, source_feedback, current_email: $("email").value });
     banner("draftMsg", "", ""); showDraft(d); loadStatus();
   } catch (e) { banner("draftMsg", "bad", e.message); }
   finally { $("draftBtn").disabled = $("redraftBtn").disabled = false; }

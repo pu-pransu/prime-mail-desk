@@ -27,6 +27,32 @@ class SplitOutput(unittest.TestCase):
         self.assertTrue(email.startswith("Hi Ravi,"))
 
 
+class Sources(unittest.TestCase):
+    TEXT = ("**Internal note**\n- Files: KB05 (see ## Sources below)\n\nHi Asha,\n\nPara one.\n\nPara two.\n\nBest,\nPrateek\n\n"
+            "## Sources\n\nP1 | answers/funds/KB05-x.md; voice/length.md | data: Allocation.riskProfile | profile explains the cut\n"
+            "`P2 | none | data: none | general closing step`\n")
+
+    def test_parse(self):
+        src = drafter.parse_sources(self.TEXT)
+        self.assertEqual([s["p"] for s in src], ["P1", "P2"])
+        self.assertEqual(src[0]["files"], ["answers/funds/KB05-x.md", "voice/length.md"])
+        self.assertEqual(src[0]["data"], "Allocation.riskProfile")
+        self.assertEqual(src[1]["files"], [])
+
+    def test_email_excludes_sources(self):
+        note, email = drafter.split_output(self.TEXT)
+        self.assertTrue(email.endswith("Prateek"))
+        self.assertNotIn("P1 |", note + email)
+
+    def test_feedback_text(self):
+        t = drafter.feedback_text({"feedback": "Shorter.", "source_feedback": [
+            {"p": "P1", "files": ["answers/funds/KB05-x.md"], "comment": "wrong profile"}]})
+        self.assertIn("Shorter.", t)
+        self.assertIn("On P1 (sources: answers/funds/KB05-x.md): wrong profile", t)
+        case = drafter.build_case("t", None, [{"draft": "D", "source_feedback": [{"p": "P2", "files": [], "comment": "x"}]}])
+        self.assertIn("On P2 (sources: none): x", case)
+
+
 class Phones(unittest.TestCase):
     def test_formats(self):
         self.assertEqual(c360.phones_in("Plan query +91 98765 43210 and 09123456789"), ["9876543210", "9123456789"])
