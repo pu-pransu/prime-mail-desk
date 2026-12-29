@@ -248,7 +248,7 @@ async function mark(want, confirm) {
 async function loadHeld() {
   const { held } = await api("/api/held");
   $("heldList").replaceChildren(...(held.length ? held.map(h => el("div", { class: "item", onclick: () => { $("heldCard").classList.remove("open"); $("subject").value = h.subject; openThread(h.thread_id); } },
-    el("div", {}, el("div", {}, h.subject || h.thread_id), el("div", { class: "meta" }, "held by " + (h.by || "?") + " · " + fmt(h.at))))) : [el("div", { class: "muted" }, "Nothing on hold.")]));
+    el("div", {}, el("div", {}, h.subject || h.thread_id), el("div", { class: "meta" }, "held " + fmt(h.at))))) : [el("div", { class: "muted" }, "Nothing on hold.")]));
 }
 async function loadDash() {
   busy("dash", "Counting…");

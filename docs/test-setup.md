@@ -62,7 +62,7 @@ Restart the server. Colleagues on the same Wi-Fi open `http://<your-mac-name>.lo
 ## Sent, hold and the dashboard
 
 - **Mark as sent**: press it after the reply goes out from Gmail. If Gmail shows no reply in the thread yet, the page asks you to confirm.
-- **Hold for later**: sets the thread aside. It shows under **On hold** (top right) for everyone; click it to pick it up. Press **Take off hold** to put it back to open.
+- **Hold for later**: sets the thread aside. It shows under **On hold** (top right) only for the person who held it; click it to pick it up. Press **Take off hold** to put it back to open.
 - **Dashboard**: per person per day, how many emails they drafted, marked sent and put on hold; and how many "Elite Prime Investor" emails came in each day. A day is counted from Gmail the day after (so late tagging is included) and then kept as is. Our own sent replies are not counted. Change the label with `PMD_INBOX_LABEL=` in config.env.
 
 ## Safety built in (docs/server-requirements.md)
