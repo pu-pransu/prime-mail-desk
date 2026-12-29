@@ -3,6 +3,21 @@
 Every knowledge change: date, files, what and why, who approved.
 
 
+## 2026-12-29 · Timing worry gets the Arush line
+
+- KB17, skills/05-self-review.md: a member worried about timing ("I keep buying at market peaks", "should I wait for a dip") counts as worried and gets the Arush closing line.
+- Approved by: Pransu (thread reply, 29 Dec 2026).
+
+## 2026-12-29 · Round 2 answers (with Customer 360)
+
+- KB04, regression 52: gold and US held outside the app: about 10% gold and 5% global of the overall portfolio, same split of the monthly SIP, rest through the Ideal SIP Plan (SIP Plan → Ideal SIPs → Edit). Fixed rule. Eval E26.
+- KB19: exact % per category → explain ranges first, post-switch mix only as reference (eval E27). Overlap → Portfolio Overlap feature at the bottom of the Portfolio page, no figure of our own (eval E28).
+- app-guide/app-paths.md: Ideal SIPs → Edit; Portfolio Overlap; new investment not showing → refresh, then email us. Lump sum tool is always called Lump Sum Invest.
+- KB26: money received at once → lump sum through Lump Sum Invest.
+- KB17, regression 50, routing/handoffs.md: Arush is copied on every reply; a looped-in colleague is copied too. The test app adds Arush to every Gmail draft (PMD_ALWAYS_CC).
+- voice/voice-and-format.md: answer "how are you" in one line.
+- Approved by: Pransu (thread replies, 29 Dec 2026). Merged in PR #21; this entry was missed there.
+
 ## 2026-12-29 · Outside money and zero categories
 
 - KB20: money outside mutual funds (EPFO, PPF, FDs) is not tracked; members tell us through the questionnaire (Reset Strategy), new plan within 48 hours.

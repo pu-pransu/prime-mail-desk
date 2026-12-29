@@ -12,6 +12,7 @@ updated: 2026-12-29
 ## Closing line (owner decision, Pransu, 23 Dec 2026)
 
 - If the member sounds worried, overwhelmed or unsure about the plan, close with: "Arush and I are here over email to help you understand the recommendations and answer any questions." Name Arush only in that line in the email text; don't assign him anything.
+- A member who worries about timing, for example "I keep buying at market peaks" or "should I wait for a dip", counts as worried and gets the Arush line (owner decision, Pransu, 29 Dec 2026).
 - Otherwise close with a short "Let us know if there are any queries." (or "Let us know if you have any other questions."; both are fine, Pransu 29 Dec 2026) or end on the app action.
 - This replaces Amee's earlier "omit Arush" and "omit invitations to reply" instructions for PMD.
 
